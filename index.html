@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아기 외출 짐 1초 처방전</title>
+<meta name="description" content="개월 수·날씨·외출 코스·엄마 스타일(미니멀·정석파·보부상)만 탭하면 오늘 챙길 아기 외출 짐 체크리스트가 바로! 총 몇 개인지, 오늘 빠뜨리면 낭패인 한 가지까지 알려 주는 무료 웹앱.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E">
+<!-- OG/Twitter : 공개 도메인 기준 절대 주소 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://babybaglist.github.io/">
+<meta property="og:image" content="https://babybaglist.github.io/og-image.png">
+<meta property="og:site_name" content="아기 외출 짐 1초 처방전">
+<meta property="og:title" content="🎒 아기 외출 짐 1초 처방전 | 총 N개 챙기면 끝!">
+<meta property="og:description" content="개월 수 × 날씨 × 외출 코스 × 엄마 스타일(미니멀·정석파·보부상), 4번만 탭하면 오늘 챙길 아기 외출 짐이 바로 나와요. 빠뜨리면 낭패인 한 가지까지 알려 주는 무료 체크리스트.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🎒 아기 외출 짐 1초 처방전">
+<meta name="twitter:description" content="개월 수 × 날씨 × 외출 코스 × 엄마 스타일 → 총 N개 챙기면 끝! 미니멀·정석파·보부상 300가지 처방, 오늘 빠뜨리면 낭패인 짐까지 알려 주는 무료 웹앱.">
+<style>
+  /* ─────────────────────────────────────────────────────────────
+     LOOK : v4 — v3 당근 앱 감성의 클린 화이트 네이티브 리스트 UI 유지 + 쿠팡 추천템 상황별 순환.
+     #FFFFFF 본문 + 8px #F2F3F6 섹션 밴드 + 1px #EAEDEF 디바이더.
+     포인트는 웜 코랄(#CC4413 / 바 #FF6F3C) 하나만, CTA·선택·진행바에만 절제.
+     쿠팡 파트너스 구역은 #F7F8FA 위 차분한 뉴트럴 톤으로 톤다운.
+     ───────────────────────────────────────────────────────────── */
+  :root {
+    --bg: #FFFFFF;
+    --band: #F2F3F6;
+    --surface: #FFFFFF;
+    --fill: #F2F4F6;
+    --line: #EAEDEF;
+    --ink: #191F28;
+    --ink-2: #333D4B;
+    --quiet: #6B7684;
+    --faint: #8B95A1;
+    --point: #CC4413;
+    --point-bar: #FF6F3C;
+    --point-soft: #FFF1EA;
+    --point-ink: #B23A10;
+    --on-point: #FFFFFF;
+    --warn-bg: #FFF4EC;
+    --warn-title: #B23F18;
+    --warn-ink: #5C3D2B;
+    --ok: #12805C;
+    --check-line: #C3CAD2;
+    --dot-diaper: #55A07E;
+    --dot-food: #E0784E;
+    --dot-clothes: #D3A24C;
+    --dot-care: #5B8FC0;
+    --dot-parent: #9478B3;
+    --dot-custom: #A6AEB8;
+    /* 쿠팡 파트너스 톤다운 구역 */
+    --cp-bg: #F7F8FA;
+    --cp-card: #FFFFFF;
+    --cp-line: #E5E8EB;
+    --cp-ink: #4E5968;
+    --cp-quiet: #6B7684;
+    --cp-head: #5F6A79;
+    --cp-faint: #8B95A1;
+    --cp-btn: #ECEFF2;
+    --cp-btn-ink: #4E5968;
+    --cp-badge: #E9ECEF;
+    --cp-star: #D99B3E;
+    --scrim: rgba(17, 20, 26, .5);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181B;
+      --band: #0E0F11;
+      --surface: #17181B;
+      --fill: #26282D;
+      --line: #2A2C31;
+      --ink: #F2F4F6;
+      --ink-2: #D5D9DF;
+      --quiet: #A7AEB8;
+      --faint: #7C838E;
+      --point: #FF7B4A;
+      --point-bar: #FF7B4A;
+      --point-soft: #3A241B;
+      --point-ink: #FF9E78;
+      --on-point: #1A0F0A;
+      --warn-bg: #33251E;
+      --warn-title: #FF8E63;
+      --warn-ink: #F1DCCF;
+      --ok: #5ED39A;
+      --check-line: #4E545E;
+      --dot-diaper: #6BB794;
+      --dot-food: #EE8F68;
+      --dot-clothes: #DDB563;
+      --dot-care: #74A5D2;
+      --dot-parent: #AD91CB;
+      --dot-custom: #8A929D;
+      --cp-bg: #121316;
+      --cp-card: #1B1C20;
+      --cp-line: #2B2D33;
+      --cp-ink: #C3CAD4;
+      --cp-quiet: #9CA4AF;
+      --cp-head: #9CA4AF;
+      --cp-faint: #7C838E;
+      --cp-btn: #2A2C32;
+      --cp-btn-ink: #C3CAD4;
+      --cp-badge: #2A2C32;
+      --cp-star: #E0A64C;
+      --scrim: rgba(0, 0, 0, .62);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  button, input { font: inherit; color: inherit; }
+  .ic { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+  .wrap { width: 100%; max-width: 560px; margin: 0 auto; }
+
+  /* ── 상단 고정 앱바 (54px) ── */
+  .appbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top);
+  }
+  .appbar-in {
+    max-width: 560px;
+    margin: 0 auto;
+    height: 54px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .badge-1s {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--point-ink);
+    background: var(--point-soft);
+    padding: 3px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .reset-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    cursor: pointer;
+    transition: transform .12s ease-out, background-color .15s ease-out;
+  }
+  .reset-btn .ic { width: 16px; height: 16px; }
+  .reset-btn:active { transform: scale(.95); background: var(--fill); }
+  .reset-btn:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+
+  /* ── 컴팩트 선택 컨트롤 ── */
+  .controls { padding-bottom: 10px; }
+  .tabs {
+    display: flex;
+    align-items: stretch;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 4px;
+    position: relative;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--quiet);
+    cursor: pointer;
+    transition: color .15s ease-out, transform .12s ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab.on { color: var(--ink); font-weight: 800; }
+  .tab.on::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 2.5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--point-bar);
+  }
+  .tab:focus-visible { outline: 2px solid var(--point); outline-offset: -3px; border-radius: 8px; }
+
+  .pickers { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+  .pick-row { display: flex; align-items: center; gap: 8px; padding-left: 16px; min-width: 0; }
+  .pick-k {
+    flex: 0 0 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--quiet);
+  }
+  .chips {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 16px 2px 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.on { background: var(--point); color: var(--on-point); }
+  .chip:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+
+  /* ── 섹션 구분 밴드 ── */
+  .band { height: 8px; background: var(--band); }
+
+  /* ── 결과 요약 밴드 ── */
+  .summary { padding: 16px 16px 4px; }
+  .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sum-count { margin: 0; display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; min-width: 0; }
+  .sum-count .c-pre { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-2); }
+  .sum-count b {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: var(--ink);
+    display: inline-block;
+  }
+  .sum-count b.pop { animation: pop .28s ease-out; }
+  @keyframes pop { 0% { transform: scale(.85); opacity: .55; } 100% { transform: scale(1); opacity: 1; } }
+  .sum-count .c-post { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .mode-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--point-ink);
+    background: var(--point-soft);
+    padding: 5px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sum-combo { margin: 6px 0 0; font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.45; }
+  .progress-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .progress-row .p-left { font-size: 13px; font-weight: 800; color: var(--ink-2); }
+  .bar { margin-top: 7px; height: 6px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--point-bar);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform .3s ease-out, background-color .3s ease-out;
+  }
+  .summary.done .bar span { background: var(--ok); }
+  .summary.done .p-left { color: var(--ok); }
+  .sum-comment { margin: 9px 0 0; font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.45; }
+  .sum-comment.pop { animation: styleIn .26s ease-out; }
+  @keyframes styleIn { 0% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: none; } }
+
+  /* ── 낭패 경고 알림 띠 ── */
+  .warn {
+    margin: 12px 0 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--warn-bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .warn-ic { width: 18px; height: 18px; margin-top: 1px; color: var(--warn-title); }
+  .warn-body { min-width: 0; }
+  .warn-title { margin: 0 0 2px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--warn-title); line-height: 1.35; }
+  .warn-msg { margin: 0; font-size: 13px; font-weight: 500; color: var(--warn-ink); line-height: 1.52; }
+
+  /* ── 체크리스트 ── */
+  #checklist.swap { animation: listIn .24s ease-out; }
+  @keyframes listIn { 0% { opacity: .35; } 100% { opacity: 1; } }
+  .sec-head { padding: 14px 16px 8px; }
+  .sec-head h2 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .sec-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--quiet); }
+
+  .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 5px; }
+  .cat-head h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; display: inline-block; }
+  .cat-count { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .cat-count.all { color: var(--ok); }
+  .rows { display: flex; flex-direction: column; }
+  .custom-row { position: relative; display: flex; align-items: center; }
+  .custom-row::after {
+    content: "";
+    position: absolute;
+    left: 52px;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .rows .custom-row:last-child::after { display: none; }
+  .row {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+    min-height: 50px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background-color .15s ease-out;
+  }
+  .row:active { background: var(--fill); }
+  .row:focus-visible { outline: 2px solid var(--point); outline-offset: -2px; border-radius: 6px; }
+  .box {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--check-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-point);
+    transition: background-color .15s ease-out, border-color .15s ease-out;
+  }
+  .box svg { width: 14px; height: 14px; opacity: 0; transform: scale(.5); transition: opacity .15s ease-out, transform .15s ease-out; display: block; }
+  .row[aria-checked="true"] .box { background: var(--point); border-color: var(--point); }
+  .row[aria-checked="true"] .box svg { opacity: 1; transform: scale(1); }
+  .row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  .label { font-size: 14.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; transition: color .15s ease-out; }
+  .hint { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+  .row[aria-checked="true"] .label {
+    color: var(--quiet);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--faint);
+  }
+  .del-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0 8px 0 0;
+    background: transparent;
+    color: var(--quiet);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .12s ease-out, background-color .15s ease-out;
+  }
+  .del-btn .ic { width: 16px; height: 16px; }
+  .del-btn:active { transform: scale(.92); background: var(--fill); }
+  .del-btn:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+
+  /* ── 내 짐 인라인 추가 줄 ── */
+  .add-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 2px 12px 2px 16px; }
+  .add-row.has-rows { border-top: 1px solid var(--line); }
+  .add-ic { width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--quiet); }
+  .add-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .add-row input::placeholder { color: var(--faint); font-weight: 500; }
+  .add-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--point-ink);
+    cursor: pointer;
+    transition: transform .12s ease-out, opacity .15s ease-out;
+  }
+  .add-btn:active { transform: scale(.95); }
+  .add-btn:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+  .add-note { margin: 0; padding: 0 16px 12px 52px; font-size: 12px; color: var(--quiet); line-height: 1.5; }
+
+  /* ── 추천템 (쿠팡 파트너스 · 톤다운 구역) ── */
+  .reco { background: var(--cp-bg); padding: 18px 16px 20px; }
+  .reco-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .reco-head h3 { margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--cp-head); }
+  .badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--cp-badge);
+    color: var(--cp-head);
+    white-space: nowrap;
+  }
+  .badge.wait { background: transparent; border: 1px solid var(--cp-line); color: var(--cp-faint); }
+  .reco-sub { margin: 4px 0 12px; font-size: 12px; color: var(--cp-quiet); line-height: 1.5; }
+  .banner-list { display: flex; flex-direction: column; gap: 12px; }
+  .banner {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    color: var(--cp-ink);
+    background: var(--cp-card);
+    border: 1px solid var(--cp-line);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .banner:active { transform: scale(.985); }
+  .banner:focus-visible { outline: 2px solid var(--cp-ink); outline-offset: 2px; }
+  .banner-img { display: block; width: 100%; height: 140px; object-fit: cover; background: var(--cp-btn); }
+  .banner-card {
+    display: block;
+    position: relative;
+    margin: -26px 10px 10px;
+    background: var(--cp-card);
+    border: 1px solid var(--cp-line);
+    border-radius: 14px;
+    padding: 9px 12px 11px;
+    box-shadow: 0 2px 10px rgba(20, 24, 31, .07);
+  }
+  .bc-top { display: flex; align-items: center; gap: 6px; }
+  .bc-stars { font-size: 12.5px; line-height: 1; letter-spacing: 1.5px; color: var(--cp-star); }
+  .bc-note { font-size: 11px; font-weight: 500; color: var(--cp-quiet); line-height: 1.3; }
+  .bc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .bc-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--cp-ink); line-height: 1.4; min-width: 0; }
+  .bc-go {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cp-btn-ink);
+    background: var(--cp-btn);
+    padding: 6px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .banner.wait .bc-go { color: var(--cp-head); }
+  .bc-desc { display: block; margin-top: 2px; font-size: 11.5px; color: var(--cp-quiet); line-height: 1.4; }
+  .disclosure { margin: 14px 0 0; font-size: 11px; line-height: 1.5; color: var(--cp-quiet); }
+
+  /* ── 푸터 ── */
+  .foot { padding: 16px 16px 10px; }
+  .foot p { margin: 0; font-size: 11px; line-height: 1.55; color: var(--quiet); }
+  .foot p + p { margin-top: 2px; }
+
+  /* ── 하단 고정 액션 바 ── */
+  .bottombar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bottombar-in {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 50px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    transition: transform .12s ease-out, opacity .15s ease-out, background-color .15s ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+  .btn-main { background: var(--point); color: var(--on-point); }
+  .btn-ghost { background: var(--fill); color: var(--ink-2); }
+
+  /* ── 공유 시트 모달 ── */
+  .sheet-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--scrim);
+    z-index: 60;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, .25);
+  }
+  @media (min-width: 720px) {
+    .sheet-backdrop { align-items: center; }
+    .sheet { border-radius: 20px; }
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .sheet-head h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .sheet-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--quiet); }
+  .close-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    margin: 0;
+    background: var(--fill);
+    color: var(--ink);
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .12s ease-out;
+  }
+  .close-btn:active { transform: scale(.94); }
+  .close-btn .ic { width: 18px; height: 18px; }
+  .share-text {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+    margin: 0 0 10px;
+    color: var(--ink);
+    outline: none;
+    max-height: 44vh;
+    overflow-y: auto;
+  }
+  .share-text:focus { outline: 2px solid var(--point); outline-offset: 1px; }
+  .share-hint { margin: 0 0 10px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sheet-actions .btn { min-height: 48px; font-size: 14.5px; }
+  .sheet-ok { margin: 9px 0 0; min-height: 19px; font-size: 13px; font-weight: 700; color: var(--ok); }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    max-width: calc(100vw - 32px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease-out;
+    z-index: 80;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<!-- 인라인 라인 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4.4 4.6v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 4.4l8.3 14.2H3.7L12 4.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.05" fill="currentColor"/></symbol>
+</svg>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <h1>외출 짐</h1>
+      <span class="badge-1s">1초 처방</span>
+    </div>
+    <button type="button" class="reset-btn" id="resetBtn" aria-label="체크 모두 초기화">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-reset"></use></svg>초기화
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="controls" aria-label="오늘 외출 조건">
+    <div class="tabs" id="styleOpts" role="group" aria-label="엄마 스타일"></div>
+    <div class="pickers">
+      <div class="pick-row">
+        <span class="pick-k" id="lbl-age">개월</span>
+        <div class="chips" id="ageOpts" role="group" aria-labelledby="lbl-age"></div>
+      </div>
+      <div class="pick-row">
+        <span class="pick-k" id="lbl-weather">날씨</span>
+        <div class="chips" id="weatherOpts" role="group" aria-labelledby="lbl-weather"></div>
+      </div>
+      <div class="pick-row">
+        <span class="pick-k" id="lbl-course">코스</span>
+        <div class="chips" id="courseOpts" role="group" aria-labelledby="lbl-course"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+
+  <section class="summary" id="hero" aria-label="오늘의 처방 결과">
+    <div class="sum-head">
+      <p class="sum-count">
+        <span class="c-pre">총</span><b id="totalNum">0</b><span class="c-post">개 챙기면 끝!</span>
+      </p>
+      <span class="mode-tag" id="modeTag"></span>
+    </div>
+    <p class="sum-combo" id="heroCombo"></p>
+    <div class="progress-row">
+      <span class="p-left" id="progressText" aria-live="polite">0/0 완료</span>
+      <span id="remainText"></span>
+    </div>
+    <div class="bar" id="bar" role="progressbar" aria-label="체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barFill"></span></div>
+    <p class="sum-comment" id="heroStyle" aria-live="polite"></p>
+    <div class="warn" role="note">
+      <svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-alert"></use></svg>
+      <div class="warn-body">
+        <p class="warn-title">오늘 이거 빠뜨리면 낭패!</p>
+        <p class="warn-msg" id="warnText"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+
+  <div class="sec-head">
+    <h2>빠뜨리기 쉬운 짐 체크리스트</h2>
+    <p>터치해서 체크하면 오늘 하루 동안 자동으로 저장돼요</p>
+  </div>
+  <div id="checklist"></div>
+
+  <div class="band"></div>
+
+  <section class="reco" id="reco" aria-label="추천템">
+    <div class="reco-head">
+      <h3 id="recoTitle">외출 가방에 있으면 든든한 추천템 5</h3>
+      <span class="badge" id="recoBadge"></span>
+    </div>
+    <p class="reco-sub">오늘 상황에 맞춰 고른 추천템이에요. 카드를 누르면 쿠팡 상품으로 이동해요.</p>
+    <div class="banner-list" id="prodList"></div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="foot">
+    <p>아기 외출 짐 1초 처방전 v4 · 무료 · 개월 수 5 × 날씨 4 × 코스 5 × 엄마 스타일 3(미니멀·정석파·보부상) = 300가지 처방</p>
+    <p>추천템은 스타일에 따라 미니멀 3개 · 정석파·보부상 5개가 상황마다 순환해요.</p>
+    <p>체크한 내용은 오늘 하루 동안 이 기기에 자동 저장돼요.</p>
+  </footer>
+</div>
+
+<!-- 하단 고정 액션 바 -->
+<div class="bottombar">
+  <div class="bottombar-in">
+    <button type="button" class="btn btn-ghost js-copy-remaining">남은 짐 복사</button>
+    <button type="button" class="btn btn-main js-copy-summary">4줄 요약 공유</button>
+  </div>
+</div>
+
+<!-- 공유 시트 모달 -->
+<div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h3 id="sheetTitle"></h3>
+        <p class="sheet-sub" id="sheetSub"></p>
+      </div>
+      <button type="button" class="close-btn" id="sheetClose" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="share-text" id="shareText" tabindex="0"></div>
+    <p class="share-hint">휴대폰에서는 위 글을 길게 눌러 복사하거나 아래 '복사하기'를 눌러 주세요.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" id="sheetCopy">복사하기</button>
+      <a class="btn btn-main" id="sheetFile" download="아기외출-짐-요약.txt">공유 시트로 보내기</a>
+    </div>
+    <p class="sheet-ok" id="sheetOk" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ════════════════════════════════════════════════════════════
+     ① 쿠팡 파트너스 링크 설정 (v4 · 16종 순환 풀 · 여기만 바꾸면 바로 수익화 연결)
+     - 15종 슬롯: 쿠팡 파트너스에서 링크를 발급해 아래 '' 안에
+       https://link.coupang.com/a/... 를 넣어 주세요. (work/baby-bag-rx/items.md 참고)
+     - 값이 '' 이면 배너에 '링크 준비 중'으로 표시되고, 누르면 안내만 나와요.
+     ============================================================ */
+  const COUPANG_LINKS = {
+    // 집안 얼룩·세제 처방전(salimrx)에서 발급한 실링크 재활용 — 외출 중 얼룩 응급용 (실링크)
+    baby_stain_cleaner: 'https://link.coupang.com/a/jO0l5RR3aS',
+    // 2026-12-29 쿠팡 파트너스 '간편 링크 만들기'로 발급 (lptag=AF3560631, curl 302 검증 완료)
+    stroller_cover: 'https://link.coupang.com/a/jRDaxq74nY',
+    thermos: 'https://link.coupang.com/a/jRDgt1x4h2',
+    changing_pad: 'https://link.coupang.com/a/jQchP5qtae',
+    wipes_warmer: 'https://link.coupang.com/a/jRDdoKsMYC',
+    // v4 신규 11종
+    sanitizing_wipes: 'https://link.coupang.com/a/jRC4qlPRdY',
+    neck_warmer: 'https://link.coupang.com/a/jRDjvGXq6C',
+    stroller_fan: 'https://link.coupang.com/a/jRDnLZiYeW',
+    cooler_bag: 'https://link.coupang.com/a/jRDq3iiyWG',
+    sun_stick: 'https://link.coupang.com/a/jRDwqHElOe',
+    thermometer: 'https://link.coupang.com/a/jRDQ3J4Cei',
+    disposable_bib: 'https://link.coupang.com/a/jRDUlKVNG8',
+    utensil_case: 'https://link.coupang.com/a/jRDV6M4HdI',
+    snack_cup: 'https://link.coupang.com/a/jRDZxLZ4uW',
+    bottle_cleaner: 'https://link.coupang.com/a/jRD2g9pWFM',
+    waterproof_pad: 'https://link.coupang.com/a/jRD5MhVJkq'
+  };
+
+  // 공개 배포 주소 (2026-12-29 GitHub Pages 배포)
+  const APP_URL = 'https://babybaglist.github.io/';
+
+  /* ════════════════════════════════════════════════════════════
+     ② 선택지 데이터
+     ============================================================ */
+  const AGES = [
+    { id: 'a0', label: '0~3갤', sub: '신생아' },
+    { id: 'a1', label: '4~6갤', sub: '' },
+    { id: 'a2', label: '7~11갤', sub: '' },
+    { id: 'a3', label: '12~18갤', sub: '돌아기' },
+    { id: 'a4', label: '19~36갤', sub: '' }
+  ];
+  const WEATHERS = [
+    { id: 'w0', label: '한파', sub: '영하~5°C' },
+    { id: 'w1', label: '쌀쌀', sub: '6~15°C' },
+    { id: 'w2', label: '쾌적', sub: '16~24°C' },
+    { id: 'w3', label: '더움', sub: '25°C+' }
+  ];
+  const COURSES = [
+    { id: 'c0', label: '동네 산책·카페', sub: '2시간', short: '2h' },
+    { id: 'c1', label: '병원·접종', sub: '2~3시간', short: '2~3h' },
+    { id: 'c2', label: '백화점·키카', sub: '반나절', short: '반나절' },
+    { id: 'c3', label: '친정·시댁·나들이', sub: '종일', short: '종일' },
+    { id: 'c4', label: '국내 1박 여행', sub: '1박 2일', short: '1박' }
+  ];
+  /* ④ 엄마 스타일: 가방에 얼마나 챙길지 3단계 (미니멀 ⊂ 정석파 ⊂ 보부상) */
+  const STYLES = [
+    { id: 'minimal', label: '미니멀', sub: '꼭 필요한 것만', comment: '미니멀 모드: 가방 가볍게, 진짜 없으면 안 되는 것만!' },
+    { id: 'standard', label: '정석파', sub: '무난한 표준', comment: '정석파 모드: 무난한 표준 세팅, 빠뜨림 없이 딱 좋아요' },
+    { id: 'bobusang', label: '보부상', sub: '혹시 몰라 다 챙김', comment: '보부상 모드: 혹시 몰라 다 챙겨서 마음 편해요!' }
+  ];
+  const ST_MIN = 0, ST_STD = 1, ST_BOB = 2;
+  const CATS = [
+    { id: 'diaper', name: '기저귀·위생', dot: '--dot-diaper' },
+    { id: 'food', name: '먹거리·수유', dot: '--dot-food' },
+    { id: 'clothes', name: '옷·방한/여벌', dot: '--dot-clothes' },
+    { id: 'care', name: '아기 컨디션·비상', dot: '--dot-care' },
+    { id: 'parent', name: '엄마아빠 챙길 것', dot: '--dot-parent' }
+  ];
+
+  /* ════════════════════════════════════════════════════════════
+     ③ 짐 목록 규칙 (s = { a: 개월 인덱스, w: 날씨 인덱스, c: 코스 인덱스 })
+     ============================================================ */
+  function diaperCount(s) {
+    const base = [3, 4, 6, 8, 14][s.c];
+    if (s.a === 0) return base + (s.c === 4 ? 2 : 1);
+    if (s.c === 4 && s.a >= 3) return 12;
+    return base;
+  }
+  function milkFeeds(s) {
+    const t = s.a === 0 ? [1, 2, 3, 5, 8] : (s.a === 1 ? [1, 2, 2, 4, 7] : [1, 1, 2, 2, 4]);
+    return t[s.c];
+  }
+  function foodText(s) {
+    if (s.a === 1) return '이유식 1회분 + 숟가락';
+    if (s.a === 2) return '이유식 ' + [0, 1, 1, 2, 4][s.c] + '회분 + 숟가락';
+    return '유아식 ' + [0, 0, 1, 2, 4][s.c] + '회분 + 숟가락·가위';
+  }
+  function snackCount(s) { return [1, 1, 2, 3, 4][s.c]; }
+  function spareClothesText(s) {
+    if (s.a === 0) return '여벌 옷 ' + (s.c === 4 ? 3 : 2) + '벌 (배냇저고리·바디수트)';
+    return '여벌 옷 ' + (s.c === 4 ? 2 : 1) + '벌 (상의·바지)';
+  }
+  function myGearText(s) {
+    if (s.w === 0) return '내 장갑·목도리';
+    if (s.w === 1) return '내 얇은 겉옷';
+    if (s.w === 2) return s.c >= 2 ? '내 얇은 가디건 (냉방 대비)' : '내 겉옷 (아침저녁용)';
+    return '내 모자·선글라스';
+  }
+
+  const ITEMS = [
+    /* ── 기저귀·위생 ── */
+    { id: 'diapers', cat: 'diaper', t: 'core', text: function (s) { return '기저귀 ' + diaperCount(s) + '개'; } },
+    { id: 'wipes', cat: 'diaper', t: 'core', text: function () { return '물티슈 (휴대용)'; },
+      hint: function (s) { return s.w === 0 ? '얼지 않게 파우치 안쪽·내복 주머니에' : (s.c === 4 ? '1박이면 70매 1통 그대로' : ''); } },
+    { id: 'changing_pad', cat: 'diaper', text: function () { return '일회용 기저귀 교체 매트'; }, show: function (s) { return s.c >= 1 || s.a === 0; } },
+    { id: 'rash_cream', cat: 'diaper', text: function () { return '기저귀 발진 크림 (소분)'; }, show: function (s) { return s.c >= 2; } },
+    { id: 'waste_bags', cat: 'diaper', t: 'core', text: function (s) { return s.c === 4 ? '지퍼백 3장 (냄새 차단)' : '비닐봉지 2장 (기저귀·젖은 옷용)'; } },
+    { id: 'hand_sanitizer', cat: 'diaper', text: function () { return '손소독제 (무알콜·아기용)'; } },
+    { id: 'hanky', cat: 'diaper', t: 'core', text: function () { return '손수건 2장'; } },
+
+    /* ── 먹거리·수유 ── */
+    { id: 'milk_feed', cat: 'food', t: 'core', text: function (s) { return '분유 ' + milkFeeds(s) + '회분 + 젖병'; }, show: function (s) { return s.a <= 2; },
+      hint: function (s) { return s.a <= 1 ? '모유면 수유커버·손수건으로 대신' : ''; } },
+    { id: 'formula_box', cat: 'food', text: function () { return '분유 분할통 (1회분씩 소분)'; }, show: function (s) { return s.a <= 2 && s.c >= 2; } },
+    { id: 'hot_water', cat: 'food', text: function () { return '보온병 (따뜻한 온수)'; },
+      show: function (s) { return s.w <= 1 && ((s.a <= 1) || (s.a <= 2 && s.c >= 1) || s.c >= 3); } },
+    { id: 'baby_food', cat: 'food', t: 'core', text: foodText,
+      show: function (s) { return (s.a === 1 && s.c >= 2) || (s.a === 2 && s.c >= 1) || (s.a >= 3 && s.c >= 2); },
+      hint: function (s) { return s.a === 1 ? '처음 먹는 재료는 소량만' : ''; } },
+    { id: 'snack', cat: 'food', text: function (s) { return '아기 간식 ' + snackCount(s) + '개'; }, show: function (s) { return s.a >= 2; } },
+    { id: 'straw_cup', cat: 'food', t: 'core', text: function () { return '빨대컵 (물 담아서)'; }, show: function (s) { return s.a >= 2; },
+      hint: function (s) { return s.w === 3 ? '물은 조금씩 자주, 얼음은 넣지 않기' : ''; } },
+    { id: 'bib', cat: 'food', text: function () { return '턱받이 (일회용 2장)'; }, show: function (s) { return s.a >= 1 && s.c >= 1; } },
+    { id: 'food_jar', cat: 'food', text: function () { return '보온죽통 (이유식 따뜻하게)'; }, show: function (s) { return s.a >= 1 && s.w <= 1 && s.c >= 3; } },
+    { id: 'cooler_pack', cat: 'food', text: function () { return '보냉백 + 아이스팩'; }, show: function (s) { return s.a >= 1 && s.w >= 2 && s.c >= 3; } },
+    { id: 'milk_pack', cat: 'food', text: function () { return '우유 2팩 (또는 분유 2회분)'; }, show: function (s) { return s.a >= 3 && s.c === 4; } },
+
+    /* ── 옷·방한/여벌 ── */
+    { id: 'spare_clothes', cat: 'clothes', t: 'core', text: spareClothesText, hint: function (s) { return s.c === 1 ? '병원·접종은 여벌 바지 꼭!' : ''; } },
+    { id: 'spare_socks', cat: 'clothes', text: function () { return '여분 양말 1켤레'; }, show: function (s) { return s.a >= 2; } },
+    { id: 'hat', cat: 'clothes', t: 'core', text: function (s) { return ['귀 덮는 방한 모자', '아기 모자 (얇은 니트·캡)', '아기 챙모자 (햇빛 가리개)', '차양 넓은 모자'][s.w]; } },
+    { id: 'winter_suit', cat: 'clothes', t: 'core', text: function (s) { return s.a === 0 ? '신생아 방한 우주복·패딩' : '방한 우주복 (또는 두꺼운 패딩)'; },
+      show: function (s) { return s.w === 0; }, hint: function (s) { return s.a >= 3 ? '실내에서 벗기 쉬운 앞여밈으로' : ''; } },
+    { id: 'neck_warmer', cat: 'clothes', text: function () { return '넥워머 (목도리 대신)'; }, show: function (s) { return s.w === 0 && s.a >= 2; } },
+    { id: 'gloves', cat: 'clothes', t: 'core', text: function () { return '아기 벙어리 장갑 (집게형)'; }, show: function (s) { return s.w === 0 && s.a >= 1; } },
+    { id: 'stroller_cover', cat: 'clothes', text: function () { return '유모차 방한 커버 (아기띠면 아기띠 커버)'; }, show: function (s) { return s.w === 0; }, hint: function () { return '얼굴은 가리지 않게'; } },
+    { id: 'blanket', cat: 'clothes', t: 'core', text: function (s) { return s.w === 0 ? (s.c >= 3 ? '도톰한 담요 2장' : '도톰한 담요 1장') : '얇은 담요·무릎 덮개'; },
+      show: function (s) { return s.w <= 1 || s.a === 0; } },
+    { id: 'outer_light', cat: 'clothes', t: 'core', text: function () { return '겉옷 (아침저녁용 얇은 재킷)'; }, show: function (s) { return s.w === 1 && s.c < 3; } },
+    { id: 'vest', cat: 'clothes', text: function () { return '패딩 조끼 (해 질 무렵 대비)'; }, show: function (s) { return s.w === 1 && s.c >= 3; } },
+    { id: 'cardigan', cat: 'clothes', text: function () { return '얇은 가디건 (실내 냉방 대비)'; }, show: function (s) { return (s.w === 2 && s.c >= 1) || (s.w === 3 && s.c >= 2); } },
+    { id: 'sunscreen', cat: 'clothes', text: function () { return '아기 선크림 (6갤부터)'; }, show: function (s) { return s.w === 3 && s.a >= 1; }, hint: function () { return '외출 20분 전, 2~3시간마다 덧바르기'; } },
+    { id: 'sunshade', cat: 'clothes', text: function () { return '유모차 챙·양산 (그늘 만들기)'; }, show: function (s) { return s.w === 3; } },
+    { id: 'mini_fan', cat: 'clothes', text: function () { return '휴대용 선풍기'; }, show: function (s) { return s.w === 3; }, hint: function () { return '아기 얼굴엔 직접 바람 금지'; } },
+    { id: 'indoor_socks', cat: 'clothes', t: 'core', text: function () { return '미끄럼방지 양말 (키카 필수)'; }, show: function (s) { return s.c === 2 && s.a >= 2; }, hint: function () { return '맨발 입장 불가'; } },
+    { id: 'extra_shoes', cat: 'clothes', text: function () { return '여벌 신발 1켤레'; }, show: function (s) { return s.c >= 2 && s.a >= 3; } },
+    { id: 'pajamas', cat: 'clothes', t: 'core', text: function () { return '잠옷 1세트'; }, show: function (s) { return s.c === 4; } },
+    { id: 'toiletries', cat: 'clothes', text: function () { return '아기 칫솔·치약, 세면 수건'; }, show: function (s) { return s.c === 4 && s.a >= 1; } },
+
+    /* ── 아기 컨디션·비상 ── */
+    { id: 'pacifier', cat: 'care', text: function (s) { return s.c === 4 ? '쪽쪽이 2개 + 집게' : '쪽쪽이 + 집게'; }, show: function (s) { return s.a <= 2; } },
+    { id: 'health_book', cat: 'care', t: 'core', text: function (s) { return s.c === 1 ? '아기수첩·영유아 건강검진표' : '아기수첩·신분증 (응급 대비)'; }, show: function (s) { return s.c === 1 || s.c === 4; } },
+    { id: 'thermometer', cat: 'care', text: function () { return '체온계'; }, show: function (s) { return s.c >= 1; }, hint: function (s) { return s.c === 1 ? '접종 후 30분 체온 체크' : ''; } },
+    { id: 'fever_med', cat: 'care', text: function () { return '아기 해열제 (체중 맞춘 용량 메모)'; }, show: function (s) { return s.c >= 1; }, hint: function () { return '마지막 복용 시간 적어 두기'; } },
+    { id: 'first_aid', cat: 'care', text: function () { return '휴대용 상비약 (밴드·연고)'; }, show: function (s) { return s.c >= 1 || s.a >= 3; } },
+    { id: 'nasal', cat: 'care', text: function () { return '식염수·콧물 흡입기'; }, show: function (s) { return s.w <= 1 && (s.c >= 1 || s.a <= 1); } },
+    { id: 'skin_cream', cat: 'care', text: function () { return '아기 보습크림 (바람에 트는 볼)'; }, show: function (s) { return s.w === 0 || (s.w === 1 && s.c >= 2); } },
+    { id: 'teether', cat: 'care', text: function () { return '치발기 (시원하게 식혀서)'; }, show: function (s) { return s.a === 1 || s.a === 2; } },
+    { id: 'comfort', cat: 'care', text: function () { return '아끼는 인형·애착 담요'; }, show: function (s) { return (s.a >= 1 && s.c >= 2) || (s.a >= 2 && s.c >= 1); }, hint: function () { return '낯가림·낮잠 대비'; } },
+
+    /* ── 엄마아빠 챙길 것 ── */
+    { id: 'wallet_phone', cat: 'parent', t: 'core', text: function () { return '휴대폰·지갑 (신분증)'; } },
+    { id: 'stroller', cat: 'parent', t: 'core', text: function (s) { return s.a === 0 ? '포대기·슬링 (또는 유모차)' : '유모차 또는 아기띠 (현관에 미리)'; } },
+    { id: 'power_bank', cat: 'parent', text: function () { return '보조배터리'; }, show: function (s) { return s.c >= 1; }, hint: function (s) { return s.c === 1 ? '접종 후 30분 대기 길어져요' : ''; } },
+    { id: 'mask', cat: 'parent', text: function () { return '마스크 여분 (병원 필수)'; }, show: function (s) { return s.c === 1; } },
+    { id: 'car_key', cat: 'parent', text: function () { return '차키 (차로 가면)'; }, show: function (s) { return s.c >= 1; } },
+    { id: 'my_gear', cat: 'parent', t: 'core', text: myGearText },
+    { id: 'my_water', cat: 'parent', text: function () { return '내 물·음료 한 병'; }, show: function (s) { return s.c >= 2; } },
+    { id: 'my_snack', cat: 'parent', text: function () { return '내 간식 (출출함 대비)'; }, show: function (s) { return s.c >= 3; } },
+    { id: 'my_med', cat: 'parent', text: function () { return '내 상비약 (두통약·소화제)'; }, show: function (s) { return s.c >= 3; } }
+  ];
+
+  /* ── 보부상 전용 추가 아이템 (엄마 스타일 = 보부상일 때만 보여요) ── */
+  const EXTRA_ITEMS = [
+    /* 기저귀·위생 */
+    { id: 'wipes_big', cat: 'diaper', after: 'wipes', text: function () { return '물티슈 70매 큰 팩 (여분)'; }, show: function (s) { return s.c < 4; }, hint: function () { return '휴대용이 떨어질 때 가방 속 든든한 예비'; } },
+    { id: 'diaper_extra', cat: 'diaper', after: 'diapers', text: function () { return '기저귀 2개 더 (예비)'; }, show: function (s) { return s.c < 4; } },
+    { id: 'hanky_extra', cat: 'diaper', after: 'hanky', text: function () { return '손수건 3장 더 (넉넉히)'; } },
+    { id: 'wet_pouch', cat: 'diaper', after: 'waste_bags', text: function () { return '방수 파우치 (젖은 옷·물티슈용)'; }, show: function (s) { return s.c >= 1; } },
+    /* 먹거리·수유 */
+    { id: 'milk_extra', cat: 'food', after: 'milk_feed', text: function () { return '분유 1회분 더 (예비)'; }, show: function (s) { return s.a <= 2 && s.c < 4; } },
+    { id: 'food_extra', cat: 'food', after: 'baby_food', text: function () { return '이유식·유아식 1회분 더 (예비)'; }, show: function (s) { return ((s.a === 1 && s.c >= 2) || (s.a === 2 && s.c >= 1) || (s.a >= 3 && s.c >= 2)) && s.c < 4; } },
+    { id: 'snack_extra', cat: 'food', after: 'snack', text: function () { return '예비 간식 2개 더'; }, show: function (s) { return s.a >= 2; } },
+    { id: 'bib_extra', cat: 'food', after: 'bib', text: function () { return '턱받이 2장 더'; }, show: function (s) { return s.a >= 1 && s.c >= 1; } },
+    /* 옷·방한/여벌 */
+    { id: 'clothes_extra', cat: 'clothes', after: 'spare_clothes', text: function (s) { return s.c === 4 ? '여벌 옷 2벌 더 (넉넉히)' : '여벌 옷 1벌 더 (두 배로)'; } },
+    { id: 'socks_extra', cat: 'clothes', after: 'spare_socks', text: function () { return '여분 양말 1켤레 더'; } },
+    { id: 'towel', cat: 'clothes', text: function () { return '작은 수건 2장 (땀·물기 닦기)'; }, show: function (s) { return s.c >= 1 || s.w >= 2; } },
+    /* 아기 컨디션·비상 */
+    { id: 'emergency_pouch', cat: 'care', text: function () { return '비상약 파우치 (밴드·소독티슈·해열제)'; }, hint: function () { return '안 써도 있으면 마음이 편해요'; } },
+    { id: 'cool_sheet', cat: 'care', text: function () { return '해열 쿨시트 2장'; }, show: function (s) { return s.c >= 1 || s.a <= 1; } },
+    { id: 'toy_extra', cat: 'care', text: function () { return '심심할 때 꺼낼 장난감·책 1개'; }, show: function (s) { return s.c >= 1; } },
+    /* 엄마아빠 챙길 것 */
+    { id: 'my_spare_shirt', cat: 'parent', after: 'my_gear', text: function () { return '엄마아빠 여벌 티셔츠 1장 (토·땀 대비)'; }, show: function (s) { return s.c >= 1; } },
+    { id: 'umbrella', cat: 'parent', text: function () { return '접이식 우산 (갑자기 비·햇빛)'; } },
+    { id: 'my_med_extra', cat: 'parent', text: function () { return '내 상비약 (두통약·밴드)'; }, show: function (s) { return s.c < 3; } },
+    { id: 'my_water_extra', cat: 'parent', text: function () { return '내 생수 1병'; }, show: function (s) { return s.c < 2; } }
+  ];
+
+  /* ════════════════════════════════════════════════════════════
+     ④ 오늘의 낭패 경고 한 줄 (조합별 우선순위 규칙)
+     ============================================================ */
+  function getWarning(s) {
+    // 병원·접종
+    if (s.c === 1 && s.w === 0) return '아기수첩·영유아 건강검진표 + 여벌 바지 필수! 접종 후 30분 관찰 때는 담요로 감싸 기다리세요.';
+    if (s.c === 1) return '아기수첩·영유아 건강검진표 + 여벌 바지 필수! 접종 후 30분은 병원 근처에서 지켜보세요.';
+    // 국내 1박 여행
+    if (s.c === 4 && s.w === 0) {
+      return s.a <= 1
+        ? '1박 여행엔 분유·기저귀 "하루치 더"를 챙겨야 첫날 밤 낭패 안 봐요! 밤 기온 급락에 대비해 담요 2장·방한 우주복까지 챙기세요.'
+        : '1박 여행엔 분유·이유식·기저귀 하루치를 더! 밤 기온 급락에 대비해 담요 2장·방한 우주복까지 챙기세요.';
+    }
+    if (s.c === 4 && s.w === 3) {
+      return s.a <= 1
+        ? '1박 여행 더위엔 얇은 여벌 옷 2~3벌·모자·차양으로 그늘을 만들고, 실내 냉방 대비 얇은 담요까지 챙기세요.'
+        : '1박 여행 더위엔 여벌 옷 2~3벌·선크림·모자, 실내 냉방 대비 얇은 가디건까지 챙겨야 낭패 안 봐요.';
+    }
+    if (s.c === 4) {
+      return s.a <= 1
+        ? '1박 여행은 분유·기저귀 "하루치 더"가 생명! 밤에 떨어지면 제일 낭패예요. 체온계·상비약도 꼭.'
+        : '1박 여행은 기저귀·분유·이유식 "하루치 더"가 생명! 밤에 떨어지면 제일 낭패예요. 체온계·상비약도 꼭.';
+    }
+    // 종일 나들이
+    if (s.c === 3 && s.w === 0) {
+      return s.a === 0
+        ? '종일 나들이 한파엔 해 질 무렵 5~8도까지 뚝! 담요 2장과 보온병 온수가 없으면 분유 타 먹이기 힘들어요.'
+        : '종일 나들이 한파엔 해 질 무렵 5~8도까지 뚝! 담요 2장과 보온죽통·온수 보온병이 없으면 이유식이 식어요.';
+    }
+    if (s.c === 3 && s.w === 3) {
+      return s.a === 0
+        ? '더운 날 종일 외출엔 분유가 상할 수 있어요! 보냉백에 아이스팩을 넣고 2시간 안에 먹이세요.'
+        : '보냉팩 없이 종일 나가면 이유식이 상해요! 아이스팩·보냉백과 실내 냉방 대비 얇은 가디건을 꼭 챙기세요.';
+    }
+    if (s.c === 3 && s.a >= 2) return '낮잠 시간이 비면 저녁이 무너져요! 유모차 담요·암막 가리개로 낮잠 한 번 재울 계획까지 챙기세요.';
+    if (s.c === 3) return '4시간 넘는 외출은 수유·기저귀 리듬이 깨져요! 수유 시간을 메모하고 중간에 한 번은 쉬어 가세요.';
+    // 백화점·키카
+    if (s.c === 2) {
+      if (s.a >= 2) {
+        if (s.w === 0) return '한파엔 실내가 따뜻해요! 방한 우주복은 벗기 쉬운 걸로, 키카 입장용 미끄럼방지 양말을 잊으면 낭패예요.';
+        if (s.w === 3) return '실내 냉방이 강해요! 얇은 가디건·양말을 한 겹 챙기고, 키카 입장용 미끄럼방지 양말도 꼭!';
+        return '키카는 미끄럼방지 양말이 없으면 맨발 입장! 넘어질 때를 대비해 여벌 바지도 챙기세요.';
+      }
+      if (s.w === 0) return '한파엔 실내가 따뜻해요! 방한 우주복은 벗기 쉬운 걸로, 벗은 뒤 입힐 얇은 옷을 한 벌 더 챙기세요.';
+      if (s.w === 3) return '실내 냉방이 강해요! 얇은 옷·양말을 한 겹 챙기고, 땀 흘린 뒤 갈아입힐 여벌 옷도 준비하세요.';
+      return '백화점은 실내가 따뜻해요! 겉옷은 벗기 쉽게, 갈아입힐 얇은 옷을 한 겹 더 챙기세요.';
+    }
+    // 동네 산책·카페
+    if (s.w === 0 && s.a >= 3) return '물티슈가 얼어붙어요! 파우치 안쪽·내복 주머니에 넣고, 손은 물티슈 대신 따뜻한 물수건으로 닦아 주세요.';
+    if (s.w === 0 && s.a <= 2) return '한파엔 아기 체온이 금방 떨어져요! 모자·장갑·담요로 감싸고, 유모차 커버 안 공기는 미리 데워 태우세요.';
+    if (s.w === 3 && s.a === 0) return '신생아는 30도 넘는 직사광선 금지! 유모차 챙·양산으로 그늘만 다니고 20분마다 체온을 확인하세요.';
+    if (s.w === 3 && s.a <= 2) return '더운 날 선크림은 6갤부터! 아기 얼굴엔 모자·챙으로 그늘을 만들고 물은 조금씩 자주 먹이세요.';
+    if (s.w === 3) return '땀 흘린 채 실내 냉방에 들어가면 감기 몸살! 얇은 가디건·여벌 옷으로 갈아입히세요.';
+    if (s.w === 1) return '쌀쌀한 날 아침저녁 기온차가 커요! 얇은 겉옷 한 겹과 모자로 바람을 막아 주세요.';
+    if (s.a === 0) return '신생아 첫 외출은 30분이 원칙! 기저귀·여벌 옷·담요만 가볍게 챙겨 짧게 다녀오세요.';
+    if (s.a === 1) return '4~6개월은 앉히면 고개가 앞으로 떨어져요! 유모차 벨트는 꼭, 이유식은 평소 먹던 양만 챙기세요.';
+    return '출발 직전 기저귀 1개·물티슈는 손 닿는 곳에! 차에 타서 "아차" 하는 게 제일 낭패예요.';
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     ⑤ 추천템 (쿠팡 파트너스 16종 상황별 순환 풀 · 클릭형 배너 카드)
+     - 개월 × 날씨 × 코스 × 스타일마다 fit 점수 + 순환 지터로 골라요.
+       · 미니멀: 가벼운 필수템 위주 정확히 3장
+       · 정석파: 균형 잡힌 5장
+       · 보부상: 응급·비상 대비템까지 5장
+     - 순서 = 노출 순서(점수 높은 순). 실링크 1종(프로코 얼룩제거제) 실링크 유지.
+     - review 는 실제 쿠팡 후기를 확인한 뒤에만 채운다 (지어낸 후기·닉네임 금지).
+       비어 있으면 '실제 쿠팡 후기 연동 예정' 슬롯으로 표시돼요.
+     - img 는 이 페이지 폴더 기준 상대 경로 (work/baby-bag-rx/banners/).
+     ============================================================ */
+  const PRODUCTS = [
+    /* ── 공통·응급 ── */
+    { id: 'baby_stain_cleaner', name: '프로코 9종효소 유아 얼룩제거제 500ml', desc: '외출 중 이유식·응가 얼룩 응급용', img: 'banners/stain.jpg', alt: '얼룩 묻은 아기 옷과 얼룩제거제', review: '', prep: true,
+      fit: function (s) { return 56 + (s.c >= 2 ? 12 : 0) + (s.c === 4 ? 4 : 0) + (s.a >= 1 ? 4 : 0) + (s.w >= 2 && s.a >= 1 ? 4 : 0); } },
+    { id: 'changing_pad', name: '케라타 일회용 기저귀 교체 매트 시트 패드 50p', desc: '병원·외출지에서 위생 바닥 한 장', img: 'banners/changing_pad.jpg', alt: '일회용 기저귀 교체 매트와 기저귀, 물티슈', review: '', prep: true, light: true,
+      fit: function (s) { return 52 + (s.c >= 1 ? 12 : 0) + (s.a === 0 ? 8 : 0) + (s.w === 3 ? 3 : 0); } },
+    { id: 'sanitizing_wipes', name: '랩신 베이비 마일드 손소독 티슈 휴대형 30매', desc: '병원·키카에서 손과 기저귀대를 한 장으로', img: 'banners/sanitizing_wipes.jpg', alt: '휴대용 아기 손소독 티슈와 기저귀 가방', review: '가방에 하나씩 넣어두고 다니기 좋고', prep: true, light: true,
+      fit: function (s) { return s.c === 1 ? 86 : s.c === 2 ? 76 : s.c === 4 ? 60 : s.c === 3 ? 50 : 46; } },
+
+    /* ── 한파·쌀쌀 ── */
+    { id: 'stroller_cover', name: '마니또 멜란지 패딩 범용 유모차 방한커버', desc: '한파 외출 필수 · 유모차 범용 패딩 커버', img: 'banners/stroller_cover.jpg', alt: '방한 커버를 씌운 유모차', review: '', prep: true, bulky: true,
+      fit: function (s) { if (s.w > 1) return 0; return s.w === 0 ? 92 + (s.c >= 3 ? 4 : 0) + (s.a === 0 ? 2 : 0) : 66; } },
+    { id: 'wipes_warmer', name: '마베비 휴대용 물티슈 워머 보온 커버', desc: '한파에 물티슈가 차갑지 않게 · USB 보온 커버', img: 'banners/wipes_warmer.jpg', alt: '손난로와 물티슈 워머, 아기 장갑과 모자', review: '아기 피부를 생각하면 필수템이라고 할 수 있음', prep: true, light: true,
+      fit: function (s) { if (s.w > 1) return 0; return (s.w === 0 ? 90 : 68) + (s.a <= 1 ? 4 : 0); } },
+    { id: 'thermos', name: '르메이드 스텐 304 보온 보냉 죽통 도시락 500ml', desc: '한파·쌀쌀한 날 이유식을 따뜻하게', img: 'banners/thermos.jpg', alt: '보온죽통과 이유식, 기저귀 가방', review: '아침에 넣어두고 점심쯤 열었는데도 김 모락모락 나더라구요', prep: true, bulky: true,
+      fit: function (s) { if (s.w > 1 || s.a < 1) return 0; return (s.w === 0 ? 86 : 72) + (s.c >= 3 ? 6 : 0) + (s.a === 1 ? 4 : 0); } },
+    { id: 'neck_warmer', name: '아띠빠스 아동용 국내생산 도톰한 아기 유아 바라클라바', desc: '한파에 목·귀 바람 막아 주는 올인원 방한모자', img: 'banners/neck_warmer.jpg', alt: '니트 넥워머와 귀 덮개 방한모자', review: '원단도 부드럽고 씌우고 벗기에도 편하고', light: true,
+      fit: function (s) { if (s.w > 1 || s.a < 1) return 0; return (s.w === 0 ? 84 : 64) + (s.a >= 3 ? 3 : 0); } },
+
+    /* ── 쾌적·더움 ── */
+    { id: 'stroller_fan', name: '리틀클라우드 3단 풍속 집게형 BLDC 모터 유모차 선풍기', desc: '더운 날 유모차 안을 시원하게 · 손잡이 클립형', img: 'banners/stroller_fan.jpg', alt: '유모차 손잡이에 끼운 휴대용 선풍기', review: '바람 세기는 1단도 충분히 시원하고, 3단은 야외에서도 강력함', light: true,
+      fit: function (s) { if (s.w === 3) return 90 + (s.c >= 2 ? 4 : 0); if (s.w === 2 && s.c >= 3) return 58; return 0; } },
+    { id: 'cooler_bag', name: '베베핏 이유식 보냉백', desc: '더운 날 분유·이유식 온도 유지 · 작은 사이즈', img: 'banners/cooler_bag.jpg', alt: '젖병과 아이스팩이 든 보냉 파우치', review: '작은 사이즈의 보냉백이라 편하게 휴대가 가능해요', prep: true, bulky: true,
+      fit: function (s) { if (s.w < 2) return 0; return (s.w === 3 ? 82 + (s.c >= 3 ? 8 : s.c >= 1 ? 4 : 0) : 54 + (s.c >= 3 ? 8 : 0)) + (s.a <= 2 ? 4 : 0); } },
+    { id: 'sun_stick', name: '베비언스 유아용 핑크퐁 무기자차 선스틱 SPF50+ PA+++ 20g', desc: '6갤부터 · 외출 전 얼굴·팔에 쓱쓱', img: 'banners/sun_stick.jpg', alt: '아기 선스틱과 밀짚모자, 선글라스', review: '스틱 타입이라 손 안 묻히고 쓱쓱 바르기 넘 간편해요', light: true,
+      fit: function (s) { if (s.w < 2 || s.a < 2) return 0; return s.w === 3 ? 88 + (s.c >= 3 ? 2 : 0) : 68; } },
+
+    /* ── 병원·접종 ── */
+    { id: 'thermometer', name: '대경테크 비접촉 적외선 온도계 (발열체크·1초)', desc: '병원·접종 후 체온 체크 · 이마에 대면 1초', img: 'banners/thermometer.jpg', alt: '수건 위에 놓인 비접촉 체온계와 아기수첩', review: '', prep: true, light: true,
+      fit: function (s) { var sc = 0; if (s.c === 1) sc = 90; if (s.c === 4) sc = Math.max(sc, 62 + (s.a <= 2 ? 6 : 0)); if (s.a === 0) sc = Math.max(sc, 66); return sc; } },
+
+    /* ── 카페·백화점·키카 ── */
+    { id: 'disposable_bib', name: '탐사 일회용 턱받이 방수코팅 개별 포장 (60매)', desc: '카페·외식 때 옷에 묻지 않게 한 장', img: 'banners/disposable_bib.jpg', alt: '차곡차곡 쌓인 일회용 아기 턱받이와 간식 그릇', review: '3중 방수 소재 원단으로 방수가 되어 걱정없이 사용가능해요', light: true,
+      fit: function (s) { if (s.a < 1 || (s.c !== 0 && s.c !== 2 && s.c !== 3)) return 0; return (s.c === 2 ? 80 : s.c === 3 ? 74 : 60) + (s.a === 1 ? 4 : 0) + (s.w === 3 ? 2 : 0); } },
+    { id: 'utensil_case', name: '에디슨 국산 아기 문어 자기주도 실리콘 스푼·포크 케이스 세트', desc: '외출용 이유식 식기 세트 · 위생 케이스', img: 'banners/utensil_case.jpg', alt: '숟가락·포크·가위가 든 휴대용 식기 케이스', review: '실리콘 재질이라 부드럽고 아기 손에 잡기 좋아요', light: true,
+      fit: function (s) { if (s.a < 1 || (s.c !== 0 && s.c !== 2 && s.c !== 3)) return 0; return (s.c === 3 ? 78 : s.c === 2 ? 72 : 54) + (s.a <= 2 ? 4 : 0); } },
+    { id: 'snack_cup', name: '돗투돗 유아용 실리콘 스낵컵', desc: '간식이 흘러내리지 않는 아기 실리콘 스낵컵', img: 'banners/snack_cup.jpg', alt: '아기 간식이 든 실리콘 스낵컵', review: '', light: true,
+      fit: function (s) { if (s.a < 2 || (s.c !== 0 && s.c !== 2 && s.c !== 3)) return 0; return (s.c === 2 ? 82 : s.c === 3 ? 76 : 62) + (s.w === 2 ? 2 : 0); } },
+
+    /* ── 친정·시댁·1박 ── */
+    { id: 'bottle_cleaner', name: '리에또 유아용 젖병·젖꼭지 세척솔 5p + 휴대용 케이스 세트', desc: '외출·1박 여행에서 젖병 바로 씻을 때', img: 'banners/bottle_cleaner.jpg', alt: '젖병 세정제와 브러시, 젖병 세트', review: '케이스가 있어 외출시에도 편히 들고 다닐 수 있음', prep: true,
+      fit: function (s) { if (!((s.a <= 2 && s.c >= 2) || s.c === 4)) return 0; return (s.c === 4 ? 84 : s.c === 3 ? 72 : 58) + (s.a <= 1 ? 4 : 0); } },
+    { id: 'waterproof_pad', name: '쁘리엘르 허밍 순면 유아 누비 방수 패드', desc: '숙소 침대·낮잠 자리 아래 한 장', img: 'banners/waterproof_pad.jpg', alt: '정갈한 침대 위에 놓인 접이식 방수 패드', review: '세탁기 세탁 후에도 주름지거나 방수효과가 떨어지거나 하지않고', prep: true, bulky: true,
+      fit: function (s) { if (s.c !== 4 && !(s.c === 3 && s.a >= 2)) return 0; return (s.c === 4 ? 78 : 58) + (s.a <= 1 ? 4 : 0); } }
+  ];
+
+  /* 조합 시드 해시 — 같은 조합에서는 항상 같은 세트, 조합이 바뀌면 순환 */
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  /* 개월 × 날씨 × 코스 × 스타일마다 딱 맞는 추천템을 점수순으로 골라요.
+     - 미니멀 3장 / 정석파 5장 / 보부상 5장 (중복 없음)
+     - 점수 = 상황 적합도(fit) + 스타일 보정(가벼움·응급 대비) + 순환 지터(0~31) */
+  function pickProducts(s) {
+    const want = s.st === ST_MIN ? 3 : 5;
+    const scored = [];
+    PRODUCTS.forEach(function (p, idx) {
+      const base = p.fit(s);
+      if (!base) return;
+      let sc = base;
+      if (s.st === ST_MIN) { if (p.light) sc += 8; if (p.bulky) sc -= 12; }
+      else if (s.st === ST_BOB) { if (p.prep) sc += 10; if (p.bulky) sc += 6; }
+      const jit = hashSeed(s.a + '|' + s.w + '|' + s.c + '|' + s.st + '|' + p.id) % 32;
+      scored.push({ p: p, sc: sc + jit, jit: jit, idx: idx });
+    });
+    scored.sort(function (x, y) { return (y.sc - x.sc) || (y.jit - x.jit) || (x.idx - y.idx); });
+    return scored.slice(0, want).map(function (x) { return x.p; });
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     ⑥ 저장소 도우미 (항목마다 키 하나, 탭할 때만 저장)
+     ============================================================ */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys() {
+    const out = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) out.push(k); } } catch (e) {}
+    return out;
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dayKey(d) { d = d || new Date(); return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function oldDayKey(days) { return dayKey(new Date(Date.now() - days * 86400000)); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  const state = { a: 3, w: 0, c: 0, st: 1 };
+
+  function loadSelection() {
+    const a = AGES.findIndex(function (x) { return x.id === lsGet('sel_age'); });
+    const w = WEATHERS.findIndex(function (x) { return x.id === lsGet('sel_weather'); });
+    const c = COURSES.findIndex(function (x) { return x.id === lsGet('sel_course'); });
+    const st = STYLES.findIndex(function (x) { return x.id === lsGet('sel_style'); });
+    if (a >= 0) state.a = a;
+    if (w >= 0) state.w = w;
+    if (c >= 0) state.c = c;
+    if (st >= 0) state.st = st;
+  }
+  function sNow() { return { a: state.a, w: state.w, c: state.c, st: state.st }; }
+  function comboPrefix() { return dayKey() + '|' + state.a + '_' + state.w + '_' + state.c + '_' + state.st; }
+  function chkKey(id) { return 'chk_' + comboPrefix() + '_' + id; }
+  function isChecked(id) { return lsGet(chkKey(id)) === '1'; }
+
+  function loadCustom() {
+    const out = [];
+    lsKeys().forEach(function (k) {
+      if (k.indexOf('custom_') === 0) {
+        const text = lsGet(k);
+        if (text) out.push({ id: k.slice(7), text: text });
+      }
+    });
+    out.sort(function (x, y) { return Number(x.id) - Number(y.id); });
+    return out;
+  }
+
+  function currentItems() {
+    const s = sNow();
+    const base = [];
+    ITEMS.forEach(function (it) {
+      if (it.show && !it.show(s)) return;
+      if (state.st === ST_MIN && it.t !== 'core') return;
+      base.push({
+        id: it.id,
+        cat: it.cat,
+        text: typeof it.text === 'function' ? it.text(s) : it.text,
+        hint: it.hint ? (typeof it.hint === 'function' ? it.hint(s) : it.hint) : ''
+      });
+    });
+    if (state.st === ST_BOB) {
+      const extras = [];
+      EXTRA_ITEMS.forEach(function (it) {
+        if (it.show && !it.show(s)) return;
+        extras.push({
+          id: it.id,
+          cat: it.cat,
+          anchor: it.after || '',
+          text: typeof it.text === 'function' ? it.text(s) : it.text,
+          hint: it.hint ? (typeof it.hint === 'function' ? it.hint(s) : it.hint) : ''
+        });
+      });
+      extras.forEach(function (ex) {
+        let idx = ex.anchor ? base.findIndex(function (b) { return b.id === ex.anchor; }) : -1;
+        if (idx < 0) {
+          idx = -1;
+          base.forEach(function (b, i) { if (b.cat === ex.cat) idx = i; });
+        }
+        const row = { id: ex.id, cat: ex.cat, text: ex.text, hint: ex.hint };
+        if (idx >= 0) base.splice(idx + 1, 0, row); else base.push(row);
+      });
+    }
+    const custom = loadCustom().map(function (ci) {
+      return { id: 'custom_' + ci.id, customId: ci.id, cat: 'custom', text: ci.text, hint: '' };
+    });
+    return base.concat(custom);
+  }
+
+  function comboLine() {
+    const a = AGES[state.a], w = WEATHERS[state.w], c = COURSES[state.c];
+    return a.label + (a.sub ? '(' + a.sub + ')' : '') + ' · ' + w.label + ' · ' + c.label + '(' + c.short + ') · [' + STYLES[state.st].label + ']';
+  }
+  function shortComboLine() {
+    return AGES[state.a].label + ' · ' + WEATHERS[state.w].label + ' · ' + COURSES[state.c].label + ' · [' + STYLES[state.st].label + ']';
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     ⑦ 화면 그리기
+     ============================================================ */
+  const $ = function (id) { return document.getElementById(id); };
+  const GROUP_EL = { a: 'ageOpts', w: 'weatherOpts', c: 'courseOpts', st: 'styleOpts' };
+
+  function renderOpts(elId, list, cur, key) {
+    const el = $(elId);
+    if (key === 'st') {
+      el.innerHTML = list.map(function (o, i) {
+        return '<button type="button" class="tab' + (i === cur ? ' on' : '') + '" data-k="st" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + esc(o.label) + '</button>';
+      }).join('');
+    } else {
+      el.innerHTML = list.map(function (o, i) {
+        return '<button type="button" class="chip' + (i === cur ? ' on' : '') + '" data-k="' + key + '" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + esc(o.label) + '</button>';
+      }).join('');
+    }
+  }
+  /* 가로 스크롤 칩 줄에서 선택된 칩이 보이도록 최소한만 스크롤 (줄이 넘칠 때만) */
+  function centerSelected(elId) {
+    const el = $(elId);
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+    const on = el.querySelector('.on');
+    if (!on) return;
+    const start = on.offsetLeft;
+    const end = start + on.offsetWidth;
+    if (start < el.scrollLeft) el.scrollLeft = start;
+    else if (end > el.scrollLeft + el.clientWidth) el.scrollLeft = end - el.clientWidth;
+  }
+  function renderGroup(key) {
+    if (key === 'a') renderOpts('ageOpts', AGES, state.a, 'a');
+    else if (key === 'w') renderOpts('weatherOpts', WEATHERS, state.w, 'w');
+    else if (key === 'c') renderOpts('courseOpts', COURSES, state.c, 'c');
+    else if (key === 'st') renderOpts('styleOpts', STYLES, state.st, 'st');
+    centerSelected(GROUP_EL[key]);
+  }
+  function renderPickers() {
+    renderOpts('ageOpts', AGES, state.a, 'a');
+    renderOpts('weatherOpts', WEATHERS, state.w, 'w');
+    renderOpts('courseOpts', COURSES, state.c, 'c');
+    renderOpts('styleOpts', STYLES, state.st, 'st');
+    centerSelected('ageOpts');
+    centerSelected('weatherOpts');
+    centerSelected('courseOpts');
+  }
+
+  function rowHtml(it) {
+    const on = isChecked(it.id);
+    const del = it.customId
+      ? '<button type="button" class="del-btn" data-del-custom="' + esc(it.customId) + '" aria-label="' + esc(it.text) + ' 삭제"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg></button>'
+      : '';
+    return '<div class="custom-row">' +
+      '<button type="button" class="row" role="checkbox" aria-checked="' + on + '" data-check="' + esc(it.id) + '">' +
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-check"></use></svg></span>' +
+        '<span class="row-text"><span class="label">' + esc(it.text) + '</span>' +
+        (it.hint ? '<span class="hint">' + esc(it.hint) + '</span>' : '') +
+        '</span>' +
+      '</button>' + del +
+    '</div>';
+  }
+
+  function renderChecklist() {
+    const items = currentItems();
+    const wrap = $('checklist');
+    let html = '';
+    CATS.forEach(function (cat) {
+      const list = items.filter(function (i) { return i.cat === cat.id; });
+      if (!list.length) return;
+      const n = list.filter(function (i) { return isChecked(i.id); }).length;
+      html += '<section class="cat" data-cat="' + cat.id + '">' +
+        '<div class="cat-head">' +
+          '<h3><i class="dot" style="background:var(' + cat.dot + ')"></i>' + esc(cat.name) + '</h3>' +
+          '<span class="cat-count' + (n === list.length ? ' all' : '') + '" data-count="' + cat.id + '">' + n + '/' + list.length + '</span>' +
+        '</div>' +
+        '<div class="rows">' + list.map(rowHtml).join('') + '</div>' +
+      '</section><div class="band"></div>';
+    });
+
+    const customList = items.filter(function (i) { return i.cat === 'custom'; });
+    const cn = customList.filter(function (i) { return isChecked(i.id); }).length;
+    html += '<section class="cat" data-cat="custom">' +
+      '<div class="cat-head">' +
+        '<h3><i class="dot" style="background:var(--dot-custom)"></i>내 짐</h3>' +
+        '<span class="cat-count' + (customList.length && cn === customList.length ? ' all' : '') + '" data-count="custom">' + (customList.length ? cn + '/' + customList.length : '') + '</span>' +
+      '</div>' +
+      (customList.length ? '<div class="rows">' + customList.map(rowHtml).join('') + '</div>' : '') +
+      '<form class="add-row' + (customList.length ? ' has-rows' : '') + '" id="addForm" autocomplete="off">' +
+        '<span class="add-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-plus"></use></svg></span>' +
+        '<input type="text" id="addInput" maxlength="40" placeholder="내 짐 추가하기" aria-label="직접 추가할 짐" enterkeyhint="done">' +
+        '<button type="submit" class="add-btn">추가</button>' +
+      '</form>' +
+      (customList.length ? '' : '<p class="add-note">우리 가족만의 짐을 적어 두면 조합이 바뀌어도 함께 나와요.</p>') +
+    '</section>';
+
+    wrap.innerHTML = html;
+  }
+
+  function renderHero(items, animate) {
+    items = items || currentItems();
+    const total = items.length;
+    let checked = 0;
+    items.forEach(function (i) { if (isChecked(i.id)) checked++; });
+    const done = total > 0 && checked === total;
+    const numEl = $('totalNum');
+    numEl.textContent = String(total);
+    if (animate) {
+      numEl.classList.remove('pop');
+      void numEl.offsetWidth;
+      numEl.classList.add('pop');
+    }
+    $('heroCombo').textContent = comboLine();
+    $('modeTag').textContent = STYLES[state.st].label + ' 모드';
+    const styleEl = $('heroStyle');
+    styleEl.textContent = STYLES[state.st].comment;
+    if (animate) {
+      styleEl.classList.remove('pop');
+      void styleEl.offsetWidth;
+      styleEl.classList.add('pop');
+    }
+    const pct = total ? Math.round(checked / total * 100) : 0;
+    const hero = $('hero');
+    hero.classList.toggle('done', done);
+    $('progressText').textContent = done ? '출발 준비 완벽! 🚗' : checked + '/' + total + ' 완료';
+    $('remainText').textContent = done ? '전부 챙겼어요' : '남은 짐 ' + (total - checked) + '개';
+    $('barFill').style.transform = 'scaleX(' + (total ? checked / total : 0) + ')';
+    $('bar').setAttribute('aria-valuenow', String(pct));
+    $('warnText').textContent = getWarning(sNow());
+  }
+
+  function updateCounts(items) {
+    CATS.forEach(function (cat) {
+      const list = items.filter(function (i) { return i.cat === cat.id; });
+      if (!list.length) return;
+      const n = list.filter(function (i) { return isChecked(i.id); }).length;
+      const el = document.querySelector('.cat-count[data-count="' + cat.id + '"]');
+      if (el) {
+        el.textContent = n + '/' + list.length;
+        el.classList.toggle('all', n === list.length);
+      }
+    });
+    const cl = items.filter(function (i) { return i.cat === 'custom'; });
+    const cel = document.querySelector('.cat-count[data-count="custom"]');
+    if (cel) {
+      const n = cl.filter(function (i) { return isChecked(i.id); }).length;
+      cel.textContent = cl.length ? n + '/' + cl.length : '';
+      cel.classList.toggle('all', cl.length > 0 && n === cl.length);
+    }
+  }
+
+  function renderReco() {
+    const list = pickProducts(sNow());
+    const anyReal = list.some(function (p) { return !!COUPANG_LINKS[p.id]; });
+    const badge = $('recoBadge');
+    badge.textContent = anyReal ? '쿠팡 파트너스 제휴' : '제휴 링크 준비 중';
+    badge.className = 'badge' + (anyReal ? '' : ' wait');
+    $('recoTitle').textContent = '외출 가방에 있으면 든든한 추천템 ' + list.length;
+    $('prodList').innerHTML = list.map(function (p) {
+      const url = COUPANG_LINKS[p.id];
+      const hasRev = !!(p.review && p.review.trim());
+      const mainLine = hasRev ? p.review : p.name;
+      const subLine = hasRev ? (p.name + ' · ' + p.desc) : p.desc;
+      const note = hasRev ? '실제 쿠팡 리뷰' : '실제 쿠팡 후기 연동 예정';
+      const inner =
+        '<img class="banner-img" src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy">' +
+        '<span class="banner-card">' +
+          '<span class="bc-top"><span class="bc-stars" aria-hidden="true">★★★★★</span><span class="bc-note">' + esc(note) + '</span></span>' +
+          '<span class="bc-row"><span class="bc-name">' + esc(mainLine) + '</span><span class="bc-go">' + (url ? '쿠팡에서 보기 →' : '링크 준비 중') + '</span></span>' +
+          '<span class="bc-desc">' + esc(subLine) + '</span>' +
+        '</span>';
+      if (url) {
+        return '<a class="banner" data-pid="' + esc(p.id) + '" href="' + esc(url) + '" target="_blank" rel="sponsored noopener" aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' + inner + '</a>';
+      }
+      return '<button type="button" class="banner wait" data-pid="' + esc(p.id) + '" data-ph="1" aria-label="' + esc(p.name) + ' 링크 준비 중">' + inner + '</button>';
+    }).join('');
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     ⑧ 동작 (탭 · 체크 · 직접 추가 · 초기화 · 복사/공유)
+     ============================================================ */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  function pruneOldChecks() {
+    const cutoff = oldDayKey(7);
+    lsKeys().forEach(function (k) {
+      if (k.indexOf('chk_') === 0) {
+        const dk = k.slice(4, 12);
+        if (/^\d{8}$/.test(dk) && dk < cutoff) lsDel(k);
+      }
+    });
+  }
+
+  function toggleCheck(id) {
+    const next = !isChecked(id);
+    pruneOldChecks();
+    lsSet(chkKey(id), next ? '1' : '0');
+    const row = document.querySelector('[data-check="' + id + '"]');
+    if (row) row.setAttribute('aria-checked', next ? 'true' : 'false');
+    const items = currentItems();
+    updateCounts(items);
+    renderHero(items);
+    if (next) {
+      const total = items.length;
+      let checked = 0;
+      items.forEach(function (i) { if (isChecked(i.id)) checked++; });
+      if (total > 0 && checked === total) showToast('출발 준비 완벽! 🚗');
+    }
+  }
+
+  function addCustom(text) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!t) { showToast('추가할 짐 이름을 적어 주세요'); return false; }
+    if (loadCustom().some(function (c) { return c.text === t; })) { showToast('이미 있는 짐이에요'); return false; }
+    lsSet('custom_' + Date.now(), t);
+    renderChecklist();
+    renderHero(currentItems());
+    showToast('내 짐에 추가했어요');
+    return true;
+  }
+
+  function deleteCustom(id) {
+    lsDel('custom_' + id);
+    lsDel(chkKey('custom_' + id));
+    renderChecklist();
+    renderHero(currentItems());
+    showToast('내 짐에서 지웠어요');
+  }
+
+  function resetChecks() {
+    const items = currentItems();
+    items.forEach(function (it) { lsSet(chkKey(it.id), '0'); });
+    renderChecklist();
+    renderHero(currentItems());
+    showToast('체크를 모두 풀었어요');
+  }
+
+  /* ── 복사 / 공유 ── */
+  function copyViaTextarea(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function selectElementText(el) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  function buildSummary() {
+    const items = currentItems();
+    const total = items.length;
+    let checked = 0;
+    items.forEach(function (i) { if (isChecked(i.id)) checked++; });
+    let line2;
+    if (total > 0 && checked === total) line2 = '✅ ' + total + '개 전부 체크 완료! 출발 준비 완벽! 🚗';
+    else if (checked > 0) line2 = '✅ 총 ' + total + '개 중 ' + checked + '개 체크 완료 · 남은 짐 ' + (total - checked) + '개';
+    else line2 = '✅ 총 ' + total + '개 챙기면 끝!';
+    const line4 = APP_URL ? '🔗 ' + APP_URL : '🔗 아기 외출 짐 1초 처방전 (무료 체크리스트)';
+    return [
+      '🎒 ' + shortComboLine(),
+      line2,
+      '⚠️ ' + getWarning(sNow()),
+      line4
+    ].join('\n');
+  }
+
+  function buildRemainingText() {
+    const items = currentItems().filter(function (i) { return !isChecked(i.id); });
+    if (!items.length) return '';
+    return '아기 가방에 이것만 챙겨 줘! (' + shortComboLine() + ')\n' +
+      items.map(function (i) { return '· ' + i.text; }).join('\n');
+  }
+
+  function openShareModal(kind, text) {
+    const isRemain = kind === 'remaining';
+    $('sheetTitle').textContent = isRemain ? '남은 짐만 복사' : '카톡·단톡방 4줄 요약';
+    $('sheetSub').textContent = isRemain ? '배우자·할머니한테 "이것만 챙겨줘" 보내기' : '총 개수 + 낭패 경고 한 줄 + 링크';
+    $('shareText').textContent = text;
+    $('sheetOk').textContent = '';
+    const file = $('sheetFile');
+    file.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+    file.download = isRemain ? '남은-짐-목록.txt' : '아기외출-짐-요약.txt';
+    $('sheetBackdrop').classList.add('open');
+  }
+  function closeShareModal() { $('sheetBackdrop').classList.remove('open'); }
+
+  function handleCopy(kind) {
+    let text;
+    if (kind === 'summary') text = buildSummary();
+    else {
+      text = buildRemainingText();
+      if (!text) { showToast('남은 짐이 없어요. 전부 챙겼어요!'); return; }
+    }
+    // 앱 화면(WebView)에서는 클립보드 API가 막혀 있어요 → 선택 가능한 글이 담긴 시트를 열어
+    // ① 길게 눌러 복사 ② '복사하기' ③ '공유 시트로 보내기' 중 편한 방법으로 보내게 해요.
+    openShareModal(kind, text);
+  }
+
+  /* ── 이벤트 연결 ── */
+  document.querySelector('.controls').addEventListener('click', function (e) {
+    const btn = e.target.closest('.chip, .tab');
+    if (!btn) return;
+    const k = btn.dataset.k;
+    const i = Number(btn.dataset.i);
+    let styleChanged = false;
+    if (k === 'a') { if (state.a === i) return; state.a = i; lsSet('sel_age', AGES[i].id); }
+    else if (k === 'w') { if (state.w === i) return; state.w = i; lsSet('sel_weather', WEATHERS[i].id); }
+    else if (k === 'c') { if (state.c === i) return; state.c = i; lsSet('sel_course', COURSES[i].id); }
+    else if (k === 'st') { if (state.st === i) return; state.st = i; lsSet('sel_style', STYLES[i].id); styleChanged = true; }
+    else return;
+    renderGroup(k);
+    renderChecklist();
+    if (styleChanged) {
+      const cl = $('checklist');
+      cl.classList.remove('swap');
+      void cl.offsetWidth;
+      cl.classList.add('swap');
+    }
+    renderHero(currentItems(), true);
+    renderReco();
+  });
+
+  document.addEventListener('click', function (e) {
+    const row = e.target.closest('[data-check]');
+    if (row) { toggleCheck(row.getAttribute('data-check')); return; }
+    const del = e.target.closest('[data-del-custom]');
+    if (del) { deleteCustom(del.getAttribute('data-del-custom')); return; }
+    const copyBtn = e.target.closest('.js-copy-summary, .js-copy-remaining');
+    if (copyBtn) { handleCopy(copyBtn.classList.contains('js-copy-summary') ? 'summary' : 'remaining'); return; }
+    const ph = e.target.closest('[data-ph]');
+    if (ph) { showToast('제휴 링크를 준비 중이에요. 곧 쿠팡에서 바로 볼 수 있어요.'); return; }
+  });
+
+  $('checklist').addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'addForm') {
+      e.preventDefault();
+      const input = e.target.querySelector('#addInput');
+      if (input && addCustom(input.value)) input.value = '';
+    }
+  });
+
+  $('resetBtn').addEventListener('click', resetChecks);
+
+  $('sheetClose').addEventListener('click', closeShareModal);
+  $('sheetBackdrop').addEventListener('click', function (e) { if (e.target === $('sheetBackdrop')) closeShareModal(); });
+  $('sheetCopy').addEventListener('click', function () {
+    const text = $('shareText').textContent;
+    const ok = copyViaTextarea(text);
+    if (ok) {
+      $('sheetOk').textContent = '복사됐어요! 카톡·문자에 붙여넣어 주세요.';
+    } else {
+      selectElementText($('shareText'));
+      $('sheetOk').textContent = '위 글을 길게 눌러 복사해 주세요.';
+    }
+  });
+
+  /* ── 시작 (불러오기 시에는 저장소에 쓰지 않음) ── */
+  loadSelection();
+  renderPickers();
+  renderChecklist();
+  renderHero(currentItems());
+  renderReco();
+})();
+</script>
+</body>
+</html>
