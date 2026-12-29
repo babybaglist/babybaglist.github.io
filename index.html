@@ -228,8 +228,7 @@
     line-height: 1.2;
     letter-spacing: -0.03em;
     color: var(--quiet);
-    white-space: pre-line;
-    word-break: keep-all;
+    white-space: nowrap;
     text-align: center;
   }
   .tab.on .tab-sub { color: var(--point-ink); }
@@ -907,9 +906,9 @@
   ];
   /* ④ 엄마 스타일: 가방에 얼마나 챙길지 3단계 (미니멀 ⊂ 정석파 ⊂ 보부상) */
   const STYLES = [
-    { id: 'minimal', label: '미니멀', sub: '진짜 생존(?)을 위한\n최소 기준', comment: '미니멀 모드: 진짜 생존(?)을 위한 최소 기준! 5개 이하로 가볍게 챙겨요' },
-    { id: 'standard', label: '정석파', sub: '무난하고 든든한 10개 내외', comment: '정석파 모드: 무난하고 든든한 현실 표준, 10개 내외로 빠뜨림 없이' },
-    { id: 'bobusang', label: '보부상', sub: '혹시 몰라도 15~20개', comment: '보부상 모드: 혹시 몰라 다 챙겨도 가방 터지지 않는 15~20개!' }
+    { id: 'minimal', label: '미니멀', sub: '진짜 생존(?)을 위한', comment: '미니멀 모드: 진짜 생존(?)을 위한 최소 기준! 5개 이하로 가볍게 챙겨요' },
+    { id: 'standard', label: '정석파', sub: '남들과 다르지 않게', comment: '정석파 모드: 무난하고 든든한 현실 표준, 10개 내외로 빠뜨림 없이' },
+    { id: 'bobusang', label: '보부상', sub: '혹시 몰라병에 걸려서', comment: '보부상 모드: 혹시 몰라 다 챙겨도 가방 터지지 않는 15~20개!' }
   ];
   const ST_MIN = 0, ST_STD = 1, ST_BOB = 2;
   const CATS = [
