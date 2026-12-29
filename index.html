@@ -739,6 +739,15 @@
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
 </style>
+<!-- Google Analytics 4 (GA4 · 무료) — 아기 외출 짐 1초 처방전 · 측정 ID G-PBJB7SDK86
+     스크립트가 차단된 환경(미니앱·광고차단 등)에서도 에러 없이 그대로 동작해요. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBJB7SDK86"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-PBJB7SDK86');
+</script>
 </head>
 <body>
 <!-- 인라인 라인 아이콘 심볼 -->
@@ -902,6 +911,13 @@
   // 카카오톡 바로 공유 SDK (JavaScript 키 = 프런트엔드 공개 키 · 카카오 디벨로퍼스 앱 ID 1716722 · JS SDK 도메인 https://babybaglist.github.io)
   const KAKAO_JS_KEY = '3cc84f95bf1b24402b494249f379f312';
   const KAKAO_SHARE_IMAGE = APP_URL + 'og-image.png';
+
+  /* ── GA4 이벤트 도우미 (gtag 미로드·차단 환경에서도 조용히 무시 · 오류 0) ── */
+  function gaEvent(name, params) {
+    try {
+      if (typeof gtag === 'function') gtag('event', name, params || {});
+    } catch (e) {}
+  }
 
   /* ════════════════════════════════════════════════════════════
      ② 선택지 데이터
@@ -1751,6 +1767,7 @@
     renderGroup(k);
     renderChecklist();
     if (styleChanged) {
+      gaEvent('style_tab_click', { style: STYLES[i].id });
       const cl = $('checklist');
       cl.classList.remove('swap');
       void cl.offsetWidth;
@@ -1769,6 +1786,13 @@
     if (copyBtn) { handleCopy(copyBtn.classList.contains('js-copy-summary') ? 'summary' : 'remaining'); return; }
     const ph = e.target.closest('[data-ph]');
     if (ph) { showToast('제휴 링크를 준비 중이에요. 곧 쿠팡에서 바로 볼 수 있어요.'); return; }
+    const banner = e.target.closest('a.banner');
+    if (banner) {
+      const pid = banner.getAttribute('data-pid') || '';
+      const prod = PRODUCTS.find(function (p) { return p.id === pid; });
+      gaEvent('coupang_click', { item_id: pid, item_name: prod ? prod.name : pid, style: STYLES[state.st].id });
+      return;
+    }
   });
 
   $('checklist').addEventListener('submit', function (e) {
@@ -1784,6 +1808,7 @@
   $('sheetClose').addEventListener('click', closeShareModal);
   $('sheetBackdrop').addEventListener('click', function (e) { if (e.target === $('sheetBackdrop')) closeShareModal(); });
   $('sheetCopy').addEventListener('click', function () {
+    gaEvent('copy_summary_click', { sheet_type: shareKind });
     const text = $('shareText').textContent;
     const ok = copyViaTextarea(text);
     if (ok) {
@@ -1794,6 +1819,7 @@
     }
   });
   $('sheetKakao').addEventListener('click', function () {
+    gaEvent('kakao_share_click', { sheet_type: shareKind });
     const text = $('shareText').textContent;
     if (!kakaoShareReady()) {
       updateKakaoButton();
