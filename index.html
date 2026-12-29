@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>아기 외출 짐 1초 처방전</title>
-<meta name="description" content="개월 수·날씨·외출 코스·엄마 스타일(미니멀·정석파·보부상)만 탭하면 오늘 챙길 아기 외출 짐 체크리스트가 바로! 총 몇 개인지, 오늘 빠뜨리면 낭패인 한 가지까지 알려 주는 무료 웹앱.">
+<meta name="description" content="개월 수·날씨·외출 코스·엄마 스타일(미니멀·정석파·보부상)만 탭하면 오늘 챙길 아기 외출 짐 체크리스트가 바로! 미니멀 5개 이하 · 정석파 10개 내외 · 보부상 15~20개, 오늘 빠뜨리면 낭패인 한 가지까지 알려 주는 무료 웹앱.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E">
@@ -13,12 +13,12 @@
 <meta property="og:url" content="https://babybaglist.github.io/">
 <meta property="og:image" content="https://babybaglist.github.io/og-image.png">
 <meta property="og:site_name" content="아기 외출 짐 1초 처방전">
-<meta property="og:title" content="🎒 아기 외출 짐 1초 처방전 | 총 N개 챙기면 끝!">
-<meta property="og:description" content="개월 수 × 날씨 × 외출 코스 × 엄마 스타일(미니멀·정석파·보부상), 4번만 탭하면 오늘 챙길 아기 외출 짐이 바로 나와요. 빠뜨리면 낭패인 한 가지까지 알려 주는 무료 체크리스트.">
+<meta property="og:title" content="🎒 아기 외출 짐 1초 처방전 | 미니멀 5개 이하 ~ 보부상 15~20개">
+<meta property="og:description" content="개월 수 × 날씨 × 외출 코스 × 엄마 스타일(미니멀·정석파·보부상), 4번만 탭하면 오늘 챙길 아기 외출 짐이 바로 나와요. 미니멀 5개 이하 · 정석파 10개 내외 · 보부상 15~20개, 빠뜨리면 낭패인 한 가지까지 알려 주는 무료 체크리스트.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="🎒 아기 외출 짐 1초 처방전">
-<meta name="twitter:description" content="개월 수 × 날씨 × 외출 코스 × 엄마 스타일 → 총 N개 챙기면 끝! 미니멀·정석파·보부상 300가지 처방, 오늘 빠뜨리면 낭패인 짐까지 알려 주는 무료 웹앱.">
+<meta name="twitter:description" content="개월 수 × 날씨 × 외출 코스 × 엄마 스타일 → 미니멀 5개 이하 · 정석파 10개 내외 · 보부상 15~20개! 미니멀·정석파·보부상 300가지 처방, 오늘 빠뜨리면 낭패인 짐까지 알려 주는 무료 웹앱.">
 <style>
   /* ─────────────────────────────────────────────────────────────
      LOOK : v4 — v3 당근 앱 감성의 클린 화이트 네이티브 리스트 UI 유지 + 쿠팡 추천템 상황별 순환.
@@ -205,9 +205,14 @@
     background: transparent;
     flex: 1;
     min-width: 0;
-    min-height: 46px;
-    padding: 0 4px;
+    min-height: 54px;
+    padding: 6px 4px 7px;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     font-size: 14.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -215,6 +220,19 @@
     cursor: pointer;
     transition: color .15s ease-out, transform .12s ease-out;
   }
+  .tab-label { display: block; line-height: 1.15; }
+  .tab-sub {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--quiet);
+    white-space: pre-line;
+    word-break: keep-all;
+    text-align: center;
+  }
+  .tab.on .tab-sub { color: var(--point-ink); }
   .tab:active { transform: scale(.97); }
   .tab.on { color: var(--ink); font-weight: 800; }
   .tab.on::after {
@@ -793,8 +811,8 @@
   </section>
 
   <footer class="foot">
-    <p>아기 외출 짐 1초 처방전 v4 · 무료 · 개월 수 5 × 날씨 4 × 코스 5 × 엄마 스타일 3(미니멀·정석파·보부상) = 300가지 처방</p>
-    <p>추천템은 스타일에 따라 미니멀 3개 · 정석파·보부상 5개가 상황마다 순환해요.</p>
+    <p>아기 외출 짐 1초 처방전 v5 · 무료 · 개월 수 5 × 날씨 4 × 코스 5 × 엄마 스타일 3(미니멀·정석파·보부상) = 300가지 처방</p>
+    <p>미니멀 5개 이하 · 정석파 10개 내외 · 보부상 15~20개! 추천템은 스타일에 따라 미니멀 3개 · 정석파·보부상 5개가 상황마다 순환해요.</p>
     <p>체크한 내용은 오늘 하루 동안 이 기기에 자동 저장돼요.</p>
   </footer>
 </div>
@@ -889,9 +907,9 @@
   ];
   /* ④ 엄마 스타일: 가방에 얼마나 챙길지 3단계 (미니멀 ⊂ 정석파 ⊂ 보부상) */
   const STYLES = [
-    { id: 'minimal', label: '미니멀', sub: '꼭 필요한 것만', comment: '미니멀 모드: 가방 가볍게, 진짜 없으면 안 되는 것만!' },
-    { id: 'standard', label: '정석파', sub: '무난한 표준', comment: '정석파 모드: 무난한 표준 세팅, 빠뜨림 없이 딱 좋아요' },
-    { id: 'bobusang', label: '보부상', sub: '혹시 몰라 다 챙김', comment: '보부상 모드: 혹시 몰라 다 챙겨서 마음 편해요!' }
+    { id: 'minimal', label: '미니멀', sub: '진짜 생존(?)을 위한\n최소 기준', comment: '미니멀 모드: 진짜 생존(?)을 위한 최소 기준! 5개 이하로 가볍게 챙겨요' },
+    { id: 'standard', label: '정석파', sub: '무난하고 든든한 10개 내외', comment: '정석파 모드: 무난하고 든든한 현실 표준, 10개 내외로 빠뜨림 없이' },
+    { id: 'bobusang', label: '보부상', sub: '혹시 몰라도 15~20개', comment: '보부상 모드: 혹시 몰라 다 챙겨도 가방 터지지 않는 15~20개!' }
   ];
   const ST_MIN = 0, ST_STD = 1, ST_BOB = 2;
   const CATS = [
@@ -904,6 +922,9 @@
 
   /* ════════════════════════════════════════════════════════════
      ③ 짐 목록 규칙 (s = { a: 개월 인덱스, w: 날씨 인덱스, c: 코스 인덱스 })
+     v5: 스타일별 실제 개수는 아래 '개수 목표 · 우선순위'에서 정해요.
+     - tier 1 = 미니멀(진짜 생존) 후보 / tier 2 = 정석파 추가 후보 / EXTRA_ITEMS = 보부상 여분
+     - 항목 p = 같은 tier 안의 우선순위, show 조건을 못 넘으면 제외 (itemScore)
      ============================================================ */
   function diaperCount(s) {
     const base = [3, 4, 6, 8, 14][s.c];
@@ -932,104 +953,134 @@
     return '내 모자·선글라스';
   }
 
+  /* ── v5 개수 목표 (300조합 전수 검증 스크립트로 확인) ──
+     미니멀 3~5개 · 정석파 8~12개 · 보부상 15~20개
+     - 미니멀 = tier 1 중 상위 targetMin개 (진짜 생존 최소)
+     - 정석파 = tier 1 전체 + tier 2 상위 → targetStd개
+     - 보부상 = 정석파 세트 + (나머지 tier 2 + EXTRA_ITEMS) 상위 → targetBob개 */
+  function targetMin(s) {
+    if (s.c === 0) return s.w === 2 ? 3 : ((s.w === 0 || s.w === 3) ? 5 : 4);
+    if (s.c === 2) return 4;
+    return 5;
+  }
+  function targetStd(s) {
+    return Math.min(12, 8 + s.c + (s.c === 2 ? 1 : 0) + ((s.w === 0 || s.w === 3) ? 1 : 0));
+  }
+  function targetBob(s) {
+    return Math.min(20, 15 + s.c + (s.w === 0 ? 1 : 0));
+  }
+  /* 항목 점수: show 조건을 못 넘으면 0(제외), 넘으면 p(우선순위). p가 함수면 조합별 계산 */
+  function itemScore(it, s) {
+    if (it.show && !it.show(s)) return 0;
+    const p = it.p;
+    if (typeof p === 'function') return p(s);
+    return p == null ? 1 : p;
+  }
+
   const ITEMS = [
     /* ── 기저귀·위생 ── */
-    { id: 'diapers', cat: 'diaper', t: 'core', text: function (s) { return '기저귀 ' + diaperCount(s) + '개'; } },
-    { id: 'wipes', cat: 'diaper', t: 'core', text: function () { return '물티슈 (휴대용)'; },
+    /* tier 1 = 미니멀(진짜 생존) 후보 */
+    { id: 'diapers', cat: 'diaper', tier: 1, p: 100, text: function (s) { return '기저귀 ' + diaperCount(s) + '개'; } },
+    { id: 'wipes', cat: 'diaper', tier: 1, p: 95, text: function () { return '물티슈 (휴대용)'; },
       hint: function (s) { return s.w === 0 ? '얼지 않게 파우치 안쪽·내복 주머니에' : (s.c === 4 ? '1박이면 70매 1통 그대로' : ''); } },
-    { id: 'changing_pad', cat: 'diaper', text: function () { return '일회용 기저귀 교체 매트'; }, show: function (s) { return s.c >= 1 || s.a === 0; } },
-    { id: 'rash_cream', cat: 'diaper', text: function () { return '기저귀 발진 크림 (소분)'; }, show: function (s) { return s.c >= 2; } },
-    { id: 'waste_bags', cat: 'diaper', t: 'core', text: function (s) { return s.c === 4 ? '지퍼백 3장 (냄새 차단)' : '비닐봉지 2장 (기저귀·젖은 옷용)'; } },
-    { id: 'hand_sanitizer', cat: 'diaper', text: function () { return '손소독제 (무알콜·아기용)'; } },
-    { id: 'hanky', cat: 'diaper', t: 'core', text: function () { return '손수건 2장'; } },
+    /* 기저귀·위생 tier 2 */
+    { id: 'changing_pad', cat: 'diaper', tier: 2, p: function (s) { return s.a === 0 ? 80 : 78; }, text: function () { return '일회용 기저귀 교체 매트'; }, show: function (s) { return s.c >= 1 || s.a === 0; } },
+    { id: 'rash_cream', cat: 'diaper', tier: 2, p: function (s) { return s.c === 4 ? 76 : 68; }, text: function () { return '기저귀 발진 크림 (소분)'; }, show: function (s) { return s.c >= 2; } },
+    { id: 'waste_bags', cat: 'diaper', tier: 2, p: function (s) { return s.c === 4 ? 70 : 66; }, text: function (s) { return s.c === 4 ? '지퍼백 3장 (냄새 차단)' : '비닐봉지 2장 (기저귀·젖은 옷용)'; } },
+    { id: 'hand_sanitizer', cat: 'diaper', tier: 2, p: function (s) { return (s.c === 1 || s.c === 2) ? 68 : 64; }, text: function () { return '손소독제 (무알코올·아기용)'; } },
+    { id: 'hanky', cat: 'diaper', tier: 2, p: function (s) { return s.a <= 1 ? 68 : (s.w <= 1 ? 64 : 62); }, text: function () { return '손수건 2장'; } },
 
     /* ── 먹거리·수유 ── */
-    { id: 'milk_feed', cat: 'food', t: 'core', text: function (s) { return '분유 ' + milkFeeds(s) + '회분 + 젖병'; }, show: function (s) { return s.a <= 2; },
+    /* tier 1 */
+    { id: 'milk_feed', cat: 'food', tier: 1, p: 90, text: function (s) { return '분유 ' + milkFeeds(s) + '회분 + 젖병'; }, show: function (s) { return s.a <= 2; },
       hint: function (s) { return s.a <= 1 ? '모유면 수유커버·손수건으로 대신' : ''; } },
-    { id: 'formula_box', cat: 'food', text: function () { return '분유 분할통 (1회분씩 소분)'; }, show: function (s) { return s.a <= 2 && s.c >= 2; } },
-    { id: 'hot_water', cat: 'food', text: function () { return '보온병 (따뜻한 온수)'; },
+    { id: 'straw_cup', cat: 'food', tier: 1, p: function (s) { return s.a === 2 ? 76 : 90; }, text: function () { return '빨대컵 (물 담아서)'; }, show: function (s) { return s.a >= 2; },
+      hint: function (s) { return s.w === 3 ? '물은 조금씩 자주, 얼음은 넣지 않기' : ''; } },
+    /* 먹거리 tier 2 */
+    { id: 'formula_box', cat: 'food', tier: 2, p: 66, text: function () { return '분유 분할통 (1회분씩 소분)'; }, show: function (s) { return s.a <= 2 && s.c >= 2; } },
+    { id: 'hot_water', cat: 'food', tier: 2, p: function (s) { return s.c >= 3 ? 72 : 62; }, text: function () { return '보온병 (따뜻한 온수)'; },
       show: function (s) { return s.w <= 1 && ((s.a <= 1) || (s.a <= 2 && s.c >= 1) || s.c >= 3); } },
-    { id: 'baby_food', cat: 'food', t: 'core', text: foodText,
+    { id: 'baby_food', cat: 'food', tier: 2, p: function (s) { return s.c === 4 ? 86 : (s.c === 3 ? 82 : 72); }, text: foodText,
       show: function (s) { return (s.a === 1 && s.c >= 2) || (s.a === 2 && s.c >= 1) || (s.a >= 3 && s.c >= 2); },
       hint: function (s) { return s.a === 1 ? '처음 먹는 재료는 소량만' : ''; } },
-    { id: 'snack', cat: 'food', text: function (s) { return '아기 간식 ' + snackCount(s) + '개'; }, show: function (s) { return s.a >= 2; } },
-    { id: 'straw_cup', cat: 'food', t: 'core', text: function () { return '빨대컵 (물 담아서)'; }, show: function (s) { return s.a >= 2; },
-      hint: function (s) { return s.w === 3 ? '물은 조금씩 자주, 얼음은 넣지 않기' : ''; } },
-    { id: 'bib', cat: 'food', text: function () { return '턱받이 (일회용 2장)'; }, show: function (s) { return s.a >= 1 && s.c >= 1; } },
-    { id: 'food_jar', cat: 'food', text: function () { return '보온죽통 (이유식 따뜻하게)'; }, show: function (s) { return s.a >= 1 && s.w <= 1 && s.c >= 3; } },
-    { id: 'cooler_pack', cat: 'food', text: function () { return '보냉백 + 아이스팩'; }, show: function (s) { return s.a >= 1 && s.w >= 2 && s.c >= 3; } },
-    { id: 'milk_pack', cat: 'food', text: function () { return '우유 2팩 (또는 분유 2회분)'; }, show: function (s) { return s.a >= 3 && s.c === 4; } },
+    { id: 'snack', cat: 'food', tier: 2, p: function (s) { return s.c >= 2 ? 66 : 52; }, text: function (s) { return '아기 간식 ' + snackCount(s) + '개'; }, show: function (s) { return s.a >= 2; } },
+    { id: 'bib', cat: 'food', tier: 2, p: function (s) { return s.c >= 2 ? 68 : 60; }, text: function () { return '턱받이 (일회용 2장)'; }, show: function (s) { return s.a >= 1 && s.c >= 1; } },
+    { id: 'food_jar', cat: 'food', tier: 2, p: 66, text: function () { return '보온죽통 (이유식 따뜻하게)'; }, show: function (s) { return s.a >= 1 && s.w <= 1 && s.c >= 3; } },
+    { id: 'cooler_pack', cat: 'food', tier: 2, p: 68, text: function () { return '보냉백 + 아이스팩'; }, show: function (s) { return s.a >= 1 && s.w >= 2 && s.c >= 3; } },
+    { id: 'milk_pack', cat: 'food', tier: 2, p: function (s) { return s.w >= 2 ? 74 : 66; }, text: function () { return '우유 2팩 (또는 분유 2회분)'; }, show: function (s) { return s.a >= 3 && s.c === 4; } },
 
     /* ── 옷·방한/여벌 ── */
-    { id: 'spare_clothes', cat: 'clothes', t: 'core', text: spareClothesText, hint: function (s) { return s.c === 1 ? '병원·접종은 여벌 바지 꼭!' : ''; } },
-    { id: 'spare_socks', cat: 'clothes', text: function () { return '여분 양말 1켤레'; }, show: function (s) { return s.a >= 2; } },
-    { id: 'hat', cat: 'clothes', t: 'core', text: function (s) { return ['귀 덮는 방한 모자', '아기 모자 (얇은 니트·캡)', '아기 챙모자 (햇빛 가리개)', '차양 넓은 모자'][s.w]; } },
-    { id: 'winter_suit', cat: 'clothes', t: 'core', text: function (s) { return s.a === 0 ? '신생아 방한 우주복·패딩' : '방한 우주복 (또는 두꺼운 패딩)'; },
+    /* tier 1 */
+    { id: 'spare_clothes', cat: 'clothes', tier: 1, p: function (s) { return s.c === 4 ? 89 : (s.c === 3 ? 87 : (s.c === 1 ? 88.5 : (s.c === 2 ? 62 : 30))); }, text: spareClothesText, hint: function (s) { return s.c === 1 ? '병원·접종은 여벌 바지 꼭!' : ''; } },
+    { id: 'hat', cat: 'clothes', tier: 1, p: function (s) { return s.w === 0 ? 86 : (s.w === 3 ? 85 : (s.w === 1 ? 80 : 55)); }, text: function (s) { return ['귀 덮는 방한 모자', '아기 모자 (얇은 니트·캡)', '아기 챙모자 (햇빛 가리개)', '차양 넓은 모자'][s.w]; } },
+    { id: 'winter_suit', cat: 'clothes', tier: 1, p: 88, text: function (s) { return s.a === 0 ? '신생아 방한 우주복·패딩' : '방한 우주복 (또는 두꺼운 패딩)'; },
       show: function (s) { return s.w === 0; }, hint: function (s) { return s.a >= 3 ? '실내에서 벗기 쉬운 앞여밈으로' : ''; } },
-    { id: 'neck_warmer', cat: 'clothes', text: function () { return '넥워머 (목도리 대신)'; }, show: function (s) { return s.w === 0 && s.a >= 2; } },
-    { id: 'gloves', cat: 'clothes', t: 'core', text: function () { return '아기 벙어리 장갑 (집게형)'; }, show: function (s) { return s.w === 0 && s.a >= 1; } },
-    { id: 'stroller_cover', cat: 'clothes', text: function () { return '유모차 방한 커버 (아기띠면 아기띠 커버)'; }, show: function (s) { return s.w === 0; }, hint: function () { return '얼굴은 가리지 않게'; } },
-    { id: 'blanket', cat: 'clothes', t: 'core', text: function (s) { return s.w === 0 ? (s.c >= 3 ? '도톰한 담요 2장' : '도톰한 담요 1장') : '얇은 담요·무릎 덮개'; },
+    { id: 'outer_light', cat: 'clothes', tier: 1, p: 72, text: function () { return '겉옷 (아침저녁용 얇은 재킷)'; }, show: function (s) { return s.w === 1 && s.c < 3; } },
+    { id: 'sunscreen', cat: 'clothes', tier: 1, p: 82, text: function () { return '아기 선크림 (6갤부터)'; }, show: function (s) { return s.w === 3 && s.a >= 1; }, hint: function () { return '외출 20분 전, 2~3시간마다 덧바르기'; } },
+    /* 옷·방한 tier 2 */
+    { id: 'spare_socks', cat: 'clothes', tier: 2, p: function (s) { return s.a === 2 ? 62 : 60; }, text: function () { return '여분 양말 1켤레'; }, show: function (s) { return s.a >= 2; } },
+    { id: 'neck_warmer', cat: 'clothes', tier: 2, p: 66, text: function () { return '넥워머 (목도리 대신)'; }, show: function (s) { return s.w === 0 && s.a >= 2; } },
+    { id: 'gloves', cat: 'clothes', tier: 2, p: 70, text: function () { return '아기 벙어리 장갑 (집게형)'; }, show: function (s) { return s.w === 0 && s.a >= 1; } },
+    { id: 'stroller_cover', cat: 'clothes', tier: 2, p: 74, text: function () { return '유모차 방한 커버 (아기띠면 아기띠 커버)'; }, show: function (s) { return s.w === 0; }, hint: function () { return '얼굴은 가리지 않게'; } },
+    { id: 'blanket', cat: 'clothes', tier: 2, p: function (s) { return s.a === 0 ? 83 : (s.w === 0 ? 74 : 70); }, text: function (s) { return s.w === 0 ? (s.c >= 3 ? '도톰한 담요 2장' : '도톰한 담요 1장') : '얇은 담요·무릎 덮개'; },
       show: function (s) { return s.w <= 1 || s.a === 0; } },
-    { id: 'outer_light', cat: 'clothes', t: 'core', text: function () { return '겉옷 (아침저녁용 얇은 재킷)'; }, show: function (s) { return s.w === 1 && s.c < 3; } },
-    { id: 'vest', cat: 'clothes', text: function () { return '패딩 조끼 (해 질 무렵 대비)'; }, show: function (s) { return s.w === 1 && s.c >= 3; } },
-    { id: 'cardigan', cat: 'clothes', text: function () { return '얇은 가디건 (실내 냉방 대비)'; }, show: function (s) { return (s.w === 2 && s.c >= 1) || (s.w === 3 && s.c >= 2); } },
-    { id: 'sunscreen', cat: 'clothes', text: function () { return '아기 선크림 (6갤부터)'; }, show: function (s) { return s.w === 3 && s.a >= 1; }, hint: function () { return '외출 20분 전, 2~3시간마다 덧바르기'; } },
-    { id: 'sunshade', cat: 'clothes', text: function () { return '유모차 챙·양산 (그늘 만들기)'; }, show: function (s) { return s.w === 3; } },
-    { id: 'mini_fan', cat: 'clothes', text: function () { return '휴대용 선풍기'; }, show: function (s) { return s.w === 3; }, hint: function () { return '아기 얼굴엔 직접 바람 금지'; } },
-    { id: 'indoor_socks', cat: 'clothes', t: 'core', text: function () { return '미끄럼방지 양말 (키카 필수)'; }, show: function (s) { return s.c === 2 && s.a >= 2; }, hint: function () { return '맨발 입장 불가'; } },
-    { id: 'extra_shoes', cat: 'clothes', text: function () { return '여벌 신발 1켤레'; }, show: function (s) { return s.c >= 2 && s.a >= 3; } },
-    { id: 'pajamas', cat: 'clothes', t: 'core', text: function () { return '잠옷 1세트'; }, show: function (s) { return s.c === 4; } },
-    { id: 'toiletries', cat: 'clothes', text: function () { return '아기 칫솔·치약, 세면 수건'; }, show: function (s) { return s.c === 4 && s.a >= 1; } },
+    { id: 'vest', cat: 'clothes', tier: 2, p: 70, text: function () { return '패딩 조끼 (해 질 무렵 대비)'; }, show: function (s) { return s.w === 1 && s.c >= 3; } },
+    { id: 'cardigan', cat: 'clothes', tier: 2, p: function (s) { return s.c === 2 ? 72 : 68; }, text: function () { return '얇은 가디건 (실내 냉방 대비)'; }, show: function (s) { return (s.w === 2 && s.c >= 1) || (s.w === 3 && s.c >= 2); } },
+    { id: 'sunshade', cat: 'clothes', tier: 2, p: 72, text: function () { return '유모차 챙·양산 (그늘 만들기)'; }, show: function (s) { return s.w === 3; } },
+    { id: 'mini_fan', cat: 'clothes', tier: 2, p: 68, text: function () { return '휴대용 선풍기'; }, show: function (s) { return s.w === 3; }, hint: function () { return '아기 얼굴엔 직접 바람 금지'; } },
+    { id: 'indoor_socks', cat: 'clothes', tier: 2, p: 73, text: function () { return '미끄럼방지 양말 (키카 필수)'; }, show: function (s) { return s.c === 2 && s.a >= 2; }, hint: function () { return '맨발 입장 불가'; } },
+    { id: 'extra_shoes', cat: 'clothes', tier: 2, p: 68, text: function () { return '여벌 신발 1켤레'; }, show: function (s) { return s.c >= 2 && s.a >= 3; } },
+    { id: 'pajamas', cat: 'clothes', tier: 2, p: 80, text: function () { return '잠옷 1세트'; }, show: function (s) { return s.c === 4; } },
+    { id: 'toiletries', cat: 'clothes', tier: 2, p: 70, text: function () { return '아기 칫솔·치약, 세면 수건'; }, show: function (s) { return s.c === 4 && s.a >= 1; } },
 
     /* ── 아기 컨디션·비상 ── */
-    { id: 'pacifier', cat: 'care', text: function (s) { return s.c === 4 ? '쪽쪽이 2개 + 집게' : '쪽쪽이 + 집게'; }, show: function (s) { return s.a <= 2; } },
-    { id: 'health_book', cat: 'care', t: 'core', text: function (s) { return s.c === 1 ? '아기수첩·영유아 건강검진표' : '아기수첩·신분증 (응급 대비)'; }, show: function (s) { return s.c === 1 || s.c === 4; } },
-    { id: 'thermometer', cat: 'care', text: function () { return '체온계'; }, show: function (s) { return s.c >= 1; }, hint: function (s) { return s.c === 1 ? '접종 후 30분 체온 체크' : ''; } },
-    { id: 'fever_med', cat: 'care', text: function () { return '아기 해열제 (체중 맞춘 용량 메모)'; }, show: function (s) { return s.c >= 1; }, hint: function () { return '마지막 복용 시간 적어 두기'; } },
-    { id: 'first_aid', cat: 'care', text: function () { return '휴대용 상비약 (밴드·연고)'; }, show: function (s) { return s.c >= 1 || s.a >= 3; } },
-    { id: 'nasal', cat: 'care', text: function () { return '식염수·콧물 흡입기'; }, show: function (s) { return s.w <= 1 && (s.c >= 1 || s.a <= 1); } },
-    { id: 'skin_cream', cat: 'care', text: function () { return '아기 보습크림 (바람에 트는 볼)'; }, show: function (s) { return s.w === 0 || (s.w === 1 && s.c >= 2); } },
-    { id: 'teether', cat: 'care', text: function () { return '치발기 (시원하게 식혀서)'; }, show: function (s) { return s.a === 1 || s.a === 2; } },
-    { id: 'comfort', cat: 'care', text: function () { return '아끼는 인형·애착 담요'; }, show: function (s) { return (s.a >= 1 && s.c >= 2) || (s.a >= 2 && s.c >= 1); }, hint: function () { return '낯가림·낮잠 대비'; } },
+    { id: 'health_book', cat: 'care', tier: 1, p: function (s) { return s.c === 1 ? 89 : 70; }, text: function (s) { return s.c === 1 ? '아기수첩·영유아 건강검진표' : '아기수첩·신분증 (응급 대비)'; }, show: function (s) { return s.c === 1 || s.c === 4; } },
+    { id: 'pacifier', cat: 'care', tier: 2, p: function (s) { return s.a <= 1 ? 66 : 62; }, text: function (s) { return s.c === 4 ? '쪽쪽이 2개 + 집게' : '쪽쪽이 + 집게'; }, show: function (s) { return s.a <= 2; } },
+    { id: 'thermometer', cat: 'care', tier: 2, p: function (s) { return s.c === 1 ? 67 : (s.c === 4 ? 64 : 56); }, text: function () { return '체온계'; }, show: function (s) { return s.c >= 1; }, hint: function (s) { return s.c === 1 ? '접종 후 30분 체온 체크' : ''; } },
+    { id: 'fever_med', cat: 'care', tier: 2, p: function (s) { return s.c === 1 ? 66 : (s.c === 4 ? 62 : 56); }, text: function () { return '아기 해열제 (체중 맞춘 용량 메모)'; }, show: function (s) { return s.c >= 1; }, hint: function () { return '마지막 복용 시간 적어 두기'; } },
+    { id: 'first_aid', cat: 'care', tier: 2, p: 64, text: function () { return '휴대용 상비약 (밴드·연고)'; }, show: function (s) { return s.c >= 1 || s.a >= 3; } },
+    { id: 'nasal', cat: 'care', tier: 2, p: function (s) { return s.a <= 1 ? 70 : 56; }, text: function () { return '식염수·콧물 흡입기'; }, show: function (s) { return s.w <= 1 && (s.c >= 1 || s.a <= 1); } },
+    { id: 'skin_cream', cat: 'care', tier: 2, p: function (s) { return s.w === 0 ? 70 : 56; }, text: function () { return '아기 보습크림 (바람에 트는 볼)'; }, show: function (s) { return s.w === 0 || (s.w === 1 && s.c >= 2); } },
+    { id: 'teether', cat: 'care', tier: 2, p: 66, text: function () { return '치발기 (시원하게 식혀서)'; }, show: function (s) { return s.a === 1 || s.a === 2; } },
+    { id: 'comfort', cat: 'care', tier: 2, p: 66, text: function () { return '아끼는 인형·애착 담요'; }, show: function (s) { return (s.a >= 1 && s.c >= 2) || (s.a >= 2 && s.c >= 1); }, hint: function () { return '낯가림·낮잠 대비'; } },
 
     /* ── 엄마아빠 챙길 것 ── */
-    { id: 'wallet_phone', cat: 'parent', t: 'core', text: function () { return '휴대폰·지갑 (신분증)'; } },
-    { id: 'stroller', cat: 'parent', t: 'core', text: function (s) { return s.a === 0 ? '포대기·슬링 (또는 유모차)' : '유모차 또는 아기띠 (현관에 미리)'; } },
-    { id: 'power_bank', cat: 'parent', text: function () { return '보조배터리'; }, show: function (s) { return s.c >= 1; }, hint: function (s) { return s.c === 1 ? '접종 후 30분 대기 길어져요' : ''; } },
-    { id: 'mask', cat: 'parent', text: function () { return '마스크 여분 (병원 필수)'; }, show: function (s) { return s.c === 1; } },
-    { id: 'car_key', cat: 'parent', text: function () { return '차키 (차로 가면)'; }, show: function (s) { return s.c >= 1; } },
-    { id: 'my_gear', cat: 'parent', t: 'core', text: myGearText },
-    { id: 'my_water', cat: 'parent', text: function () { return '내 물·음료 한 병'; }, show: function (s) { return s.c >= 2; } },
-    { id: 'my_snack', cat: 'parent', text: function () { return '내 간식 (출출함 대비)'; }, show: function (s) { return s.c >= 3; } },
-    { id: 'my_med', cat: 'parent', text: function () { return '내 상비약 (두통약·소화제)'; }, show: function (s) { return s.c >= 3; } }
+    { id: 'wallet_phone', cat: 'parent', tier: 2, p: 88, text: function () { return '휴대폰·지갑 (신분증)'; } },
+    { id: 'stroller', cat: 'parent', tier: 2, p: 86, text: function (s) { return s.a === 0 ? '포대기·슬링 (또는 유모차)' : '유모차 또는 아기띠 (현관에 미리)'; } },
+    { id: 'my_gear', cat: 'parent', tier: 2, p: 66, text: myGearText },
+    { id: 'power_bank', cat: 'parent', tier: 2, p: function (s) { return s.c >= 2 ? 70 : 48; }, text: function () { return '보조배터리'; }, show: function (s) { return s.c >= 1; }, hint: function (s) { return s.c === 1 ? '접종 후 30분 대기 길어져요' : ''; } },
+    { id: 'mask', cat: 'parent', tier: 2, p: 64, text: function () { return '마스크 여분 (병원 필수)'; }, show: function (s) { return s.c === 1; } },
+    { id: 'car_key', cat: 'parent', tier: 2, p: function (s) { return s.c >= 2 ? 66 : 34; }, text: function () { return '차키 (차로 가면)'; }, show: function (s) { return s.c >= 1; } },
+    { id: 'my_water', cat: 'parent', tier: 2, p: function (s) { return s.c >= 2 ? 70 : 1; }, text: function () { return '내 물·음료 한 병'; }, show: function (s) { return s.c >= 2; } },
+    { id: 'my_snack', cat: 'parent', tier: 2, p: function (s) { return s.c >= 3 ? 70 : 1; }, text: function () { return '내 간식 (출출함 대비)'; }, show: function (s) { return s.c >= 3; } },
+    { id: 'my_med', cat: 'parent', tier: 2, p: function (s) { return s.c >= 3 ? 68 : 1; }, text: function () { return '내 상비약 (두통약·소화제)'; }, show: function (s) { return s.c >= 3; } }
   ];
 
-  /* ── 보부상 전용 추가 아이템 (엄마 스타일 = 보부상일 때만 보여요) ── */
+  /* ── 보부상 전용 추가 아이템 (보부상 모드에서만 후보로 올라와요) ── */
   const EXTRA_ITEMS = [
     /* 기저귀·위생 */
-    { id: 'wipes_big', cat: 'diaper', after: 'wipes', text: function () { return '물티슈 70매 큰 팩 (여분)'; }, show: function (s) { return s.c < 4; }, hint: function () { return '휴대용이 떨어질 때 가방 속 든든한 예비'; } },
-    { id: 'diaper_extra', cat: 'diaper', after: 'diapers', text: function () { return '기저귀 2개 더 (예비)'; }, show: function (s) { return s.c < 4; } },
-    { id: 'hanky_extra', cat: 'diaper', after: 'hanky', text: function () { return '손수건 3장 더 (넉넉히)'; } },
-    { id: 'wet_pouch', cat: 'diaper', after: 'waste_bags', text: function () { return '방수 파우치 (젖은 옷·물티슈용)'; }, show: function (s) { return s.c >= 1; } },
+    { id: 'wipes_big', cat: 'diaper', after: 'wipes', p: function (s) { return s.c === 0 ? 62 : (s.c === 1 ? 68 : (s.c === 2 ? 74 : 78)); }, text: function () { return '물티슈 70매 큰 팩 (여분)'; }, show: function (s) { return s.c < 4; }, hint: function () { return '휴대용이 떨어질 때 가방 속 든든한 예비'; } },
+    { id: 'diaper_extra', cat: 'diaper', after: 'diapers', p: function (s) { return s.c === 0 ? 64 : (s.c === 1 ? 70 : (s.c === 2 ? 76 : 78)); }, text: function () { return '기저귀 2개 더 (예비)'; }, show: function (s) { return s.c < 4; } },
+    { id: 'hanky_extra', cat: 'diaper', after: 'hanky', p: function (s) { return s.a <= 1 ? 68 : 62; }, text: function () { return '손수건 3장 더 (넉넉히)'; } },
+    { id: 'wet_pouch', cat: 'diaper', after: 'waste_bags', p: function (s) { return s.c >= 2 ? 68 : 62; }, text: function () { return '방수 파우치 (젖은 옷·물티슈용)'; }, show: function (s) { return s.c >= 1; } },
     /* 먹거리·수유 */
-    { id: 'milk_extra', cat: 'food', after: 'milk_feed', text: function () { return '분유 1회분 더 (예비)'; }, show: function (s) { return s.a <= 2 && s.c < 4; } },
-    { id: 'food_extra', cat: 'food', after: 'baby_food', text: function () { return '이유식·유아식 1회분 더 (예비)'; }, show: function (s) { return ((s.a === 1 && s.c >= 2) || (s.a === 2 && s.c >= 1) || (s.a >= 3 && s.c >= 2)) && s.c < 4; } },
-    { id: 'snack_extra', cat: 'food', after: 'snack', text: function () { return '예비 간식 2개 더'; }, show: function (s) { return s.a >= 2; } },
-    { id: 'bib_extra', cat: 'food', after: 'bib', text: function () { return '턱받이 2장 더'; }, show: function (s) { return s.a >= 1 && s.c >= 1; } },
+    { id: 'milk_extra', cat: 'food', after: 'milk_feed', p: 74, text: function () { return '분유 1회분 더 (예비)'; }, show: function (s) { return s.a <= 2 && s.c < 4; } },
+    { id: 'food_extra', cat: 'food', after: 'baby_food', p: 74, text: function () { return '이유식·유아식 1회분 더 (예비)'; }, show: function (s) { return ((s.a === 1 && s.c >= 2) || (s.a === 2 && s.c >= 1) || (s.a >= 3 && s.c >= 2)) && s.c < 4; } },
+    { id: 'snack_extra', cat: 'food', after: 'snack', p: function (s) { return s.c >= 2 ? 68 : 58; }, text: function () { return '예비 간식 2개 더'; }, show: function (s) { return s.a >= 2; } },
+    { id: 'bib_extra', cat: 'food', after: 'bib', p: function (s) { return s.c >= 2 ? 66 : 56; }, text: function () { return '턱받이 2장 더'; }, show: function (s) { return s.a >= 1 && s.c >= 1; } },
     /* 옷·방한/여벌 */
-    { id: 'clothes_extra', cat: 'clothes', after: 'spare_clothes', text: function (s) { return s.c === 4 ? '여벌 옷 2벌 더 (넉넉히)' : '여벌 옷 1벌 더 (두 배로)'; } },
-    { id: 'socks_extra', cat: 'clothes', after: 'spare_socks', text: function () { return '여분 양말 1켤레 더'; } },
-    { id: 'towel', cat: 'clothes', text: function () { return '작은 수건 2장 (땀·물기 닦기)'; }, show: function (s) { return s.c >= 1 || s.w >= 2; } },
+    { id: 'clothes_extra', cat: 'clothes', after: 'spare_clothes', p: 74, text: function (s) { return s.c === 4 ? '여벌 옷 2벌 더 (넉넉히)' : '여벌 옷 1벌 더 (두 배로)'; } },
+    { id: 'socks_extra', cat: 'clothes', after: 'spare_socks', p: 62, text: function () { return '여분 양말 1켤레 더'; } },
+    { id: 'towel', cat: 'clothes', p: function (s) { return s.w === 3 ? 66 : (s.w === 2 ? 62 : 54); }, text: function () { return '작은 수건 2장 (땀·물기 닦기)'; }, show: function (s) { return s.c >= 1 || s.w >= 2; } },
     /* 아기 컨디션·비상 */
-    { id: 'emergency_pouch', cat: 'care', text: function () { return '비상약 파우치 (밴드·소독티슈·해열제)'; }, hint: function () { return '안 써도 있으면 마음이 편해요'; } },
-    { id: 'cool_sheet', cat: 'care', text: function () { return '해열 쿨시트 2장'; }, show: function (s) { return s.c >= 1 || s.a <= 1; } },
-    { id: 'toy_extra', cat: 'care', text: function () { return '심심할 때 꺼낼 장난감·책 1개'; }, show: function (s) { return s.c >= 1; } },
+    { id: 'emergency_pouch', cat: 'care', p: 76, text: function () { return '비상약 파우치 (밴드·소독티슈·해열제)'; }, hint: function () { return '안 써도 있으면 마음이 편해요'; } },
+    { id: 'cool_sheet', cat: 'care', p: function (s) { return s.a <= 1 ? 66 : 60; }, text: function () { return '해열 쿨시트 2장'; }, show: function (s) { return s.c >= 1 || s.a <= 1; } },
+    { id: 'toy_extra', cat: 'care', p: function (s) { return s.c >= 3 ? 68 : 50; }, text: function () { return '심심할 때 꺼낼 장난감·책 1개'; }, show: function (s) { return s.c >= 1; } },
     /* 엄마아빠 챙길 것 */
-    { id: 'my_spare_shirt', cat: 'parent', after: 'my_gear', text: function () { return '엄마아빠 여벌 티셔츠 1장 (토·땀 대비)'; }, show: function (s) { return s.c >= 1; } },
-    { id: 'umbrella', cat: 'parent', text: function () { return '접이식 우산 (갑자기 비·햇빛)'; } },
-    { id: 'my_med_extra', cat: 'parent', text: function () { return '내 상비약 (두통약·밴드)'; }, show: function (s) { return s.c < 3; } },
-    { id: 'my_water_extra', cat: 'parent', text: function () { return '내 생수 1병'; }, show: function (s) { return s.c < 2; } }
+    { id: 'my_spare_shirt', cat: 'parent', after: 'my_gear', p: function (s) { return s.c >= 3 ? 64 : 44; }, text: function () { return '엄마아빠 여벌 티셔츠 1장 (토·땀 대비)'; }, show: function (s) { return s.c >= 1; } },
+    { id: 'umbrella', cat: 'parent', p: 64, text: function () { return '접이식 우산 (갑자기 비·햇빛)'; } },
+    { id: 'my_med_extra', cat: 'parent', p: function (s) { return s.c >= 1 ? 68 : 46; }, text: function () { return '내 상비약 (두통약·밴드)'; }, show: function (s) { return s.c < 3; } },
+    { id: 'my_water_extra', cat: 'parent', p: function (s) { return s.c < 2 ? 66 : 1; }, text: function () { return '내 생수 1병'; }, show: function (s) { return s.c < 2; } }
   ];
 
   /* ════════════════════════════════════════════════════════════
@@ -1220,45 +1271,79 @@
     return out;
   }
 
+  function rowOf(it, s) {
+    return {
+      id: it.id,
+      cat: it.cat,
+      text: typeof it.text === 'function' ? it.text(s) : it.text,
+      hint: it.hint ? (typeof it.hint === 'function' ? it.hint(s) : it.hint) : ''
+    };
+  }
+  function byScore(x, y) { return (y.sc - x.sc) || (x.idx - y.idx); }
+
   function currentItems() {
     const s = sNow();
-    const base = [];
-    ITEMS.forEach(function (it) {
-      if (it.show && !it.show(s)) return;
-      if (state.st === ST_MIN && it.t !== 'core') return;
-      base.push({
-        id: it.id,
-        cat: it.cat,
-        text: typeof it.text === 'function' ? it.text(s) : it.text,
-        hint: it.hint ? (typeof it.hint === 'function' ? it.hint(s) : it.hint) : ''
+    const t1 = [], t2 = [];
+    ITEMS.forEach(function (it, idx) {
+      const sc = itemScore(it, s);
+      if (sc <= 0) return;
+      const e = { row: rowOf(it, s), sc: sc, idx: idx };
+      (it.tier === 1 ? t1 : t2).push(e);
+    });
+    t1.sort(byScore);
+    t2.sort(byScore);
+
+    const chosen = {};
+    if (state.st === ST_MIN) {
+      /* 미니멀: tier 1 중 상위 targetMin개 (≤5) */
+      t1.slice(0, targetMin(s)).forEach(function (e) { chosen[e.row.id] = true; });
+    } else if (state.st === ST_STD) {
+      /* 정석파: tier 1 전체 + tier 2 상위 → targetStd개 (8~12) */
+      t1.concat(t2).slice(0, targetStd(s)).forEach(function (e) { chosen[e.row.id] = true; });
+    } else {
+      /* 보부상: 정석파 세트 + (남은 tier 2 · EXTRA_ITEMS) 상위 → targetBob개 (15~20) */
+      const std = t1.concat(t2).slice(0, targetStd(s));
+      const inStd = {};
+      std.forEach(function (e) { chosen[e.row.id] = true; inStd[e.row.id] = true; });
+      /* 보부상 추가 슬롯은 같은 우선순위대에서 조합마다 조금씩 돌아가며 뽑혀요 (시드 지터) */
+      const jitOf = function (id) { return hashSeed(s.a + '|' + s.w + '|' + s.c + '|' + id) % 12; };
+      const restT2 = t2.filter(function (e) { return !inStd[e.row.id]; })
+        .map(function (e) { return { row: e.row, sc: e.sc + jitOf(e.row.id), idx: e.idx }; });
+      restT2.sort(byScore);
+      const ex = [];
+      EXTRA_ITEMS.forEach(function (it, idx) {
+        const sc = itemScore(it, s);
+        if (sc > 0) ex.push({ id: it.id, sc: sc + jitOf(it.id), idx: idx });
       });
+      ex.sort(byScore);
+      const need = Math.max(0, targetBob(s) - std.length);
+      /* 추가 슬롯은 '보부상 전용 여분'과 '정석파에서 밀린 상황템'을 반씩 나눠 채워요 */
+      let exTake = Math.min(ex.length, Math.ceil(need / 2));
+      let t2Take = Math.min(restT2.length, need - exTake);
+      if (exTake + t2Take < need) exTake = Math.min(ex.length, need - t2Take);
+      if (exTake + t2Take < need) t2Take = Math.min(restT2.length, need - exTake);
+      ex.slice(0, exTake).forEach(function (e) { chosen[e.id] = true; });
+      restT2.slice(0, t2Take).forEach(function (e) { chosen[e.row.id] = true; });
+    }
+
+    /* 표시 순서 = ITEMS 정의 순서, 보부상 전용 추가 항목은 after 위치 뒤에 끼워 넣기 */
+    const out = [];
+    ITEMS.forEach(function (it) {
+      if (chosen[it.id]) out.push(rowOf(it, s));
     });
     if (state.st === ST_BOB) {
-      const extras = [];
       EXTRA_ITEMS.forEach(function (it) {
-        if (it.show && !it.show(s)) return;
-        extras.push({
-          id: it.id,
-          cat: it.cat,
-          anchor: it.after || '',
-          text: typeof it.text === 'function' ? it.text(s) : it.text,
-          hint: it.hint ? (typeof it.hint === 'function' ? it.hint(s) : it.hint) : ''
-        });
-      });
-      extras.forEach(function (ex) {
-        let idx = ex.anchor ? base.findIndex(function (b) { return b.id === ex.anchor; }) : -1;
-        if (idx < 0) {
-          idx = -1;
-          base.forEach(function (b, i) { if (b.cat === ex.cat) idx = i; });
-        }
-        const row = { id: ex.id, cat: ex.cat, text: ex.text, hint: ex.hint };
-        if (idx >= 0) base.splice(idx + 1, 0, row); else base.push(row);
+        if (!chosen[it.id]) return;
+        let idx = it.after ? out.findIndex(function (b) { return b.id === it.after; }) : -1;
+        if (idx < 0) { idx = -1; out.forEach(function (b, i) { if (b.cat === it.cat) idx = i; }); }
+        const row = rowOf(it, s);
+        if (idx >= 0) out.splice(idx + 1, 0, row); else out.push(row);
       });
     }
     const custom = loadCustom().map(function (ci) {
       return { id: 'custom_' + ci.id, customId: ci.id, cat: 'custom', text: ci.text, hint: '' };
     });
-    return base.concat(custom);
+    return out.concat(custom);
   }
 
   function comboLine() {
@@ -1279,7 +1364,10 @@
     const el = $(elId);
     if (key === 'st') {
       el.innerHTML = list.map(function (o, i) {
-        return '<button type="button" class="tab' + (i === cur ? ' on' : '') + '" data-k="st" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + esc(o.label) + '</button>';
+        return '<button type="button" class="tab' + (i === cur ? ' on' : '') + '" data-k="st" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' +
+          '<span class="tab-label">' + esc(o.label) + '</span>' +
+          '<span class="tab-sub">' + esc(o.sub) + '</span>' +
+        '</button>';
       }).join('');
     } else {
       el.innerHTML = list.map(function (o, i) {
