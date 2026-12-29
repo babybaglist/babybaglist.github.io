@@ -692,18 +692,25 @@
     overflow-y: auto;
   }
   .share-text:focus { outline: 2px solid var(--point); outline-offset: 1px; }
-  .share-hint { margin: 0 0 10px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
   .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .sheet-actions .btn { min-height: 48px; font-size: 14.5px; }
+  .sheet-actions.single { grid-template-columns: 1fr; }
+  .sheet-actions .btn { min-height: 50px; font-size: 15px; }
+  .sheet-copy {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--check-line);
+  }
+  .sheet-actions.single .sheet-copy {
+    background: var(--point);
+    color: var(--on-point);
+    border-color: transparent;
+  }
   .sheet-kakao {
-    width: 100%;
-    min-height: 50px;
-    margin: 0 0 8px;
     background: #FEE500;
     color: #191600;
-    gap: 6px;
+    gap: 5px;
   }
-  .sheet-kakao .ic { width: 19px; height: 19px; }
+  .sheet-kakao .ic { width: 18px; height: 18px; }
   .sheet-kakao[hidden] { display: none; }
   .sheet-ok { margin: 9px 0 0; min-height: 19px; font-size: 13px; font-weight: 700; color: var(--ok); }
 
@@ -821,8 +828,6 @@
   </section>
 
   <footer class="foot">
-    <p>아기 외출 짐 1초 처방전 v5 · 무료 · 개월 수 5 × 날씨 4 × 코스 5 × 엄마 스타일 3(미니멀·정석파·보부상) = 300가지 처방</p>
-    <p>미니멀 5개 이하 · 정석파 10개 내외 · 보부상 15~20개! 추천템은 스타일에 따라 미니멀 3개 · 정석파·보부상 5개가 상황마다 순환해요.</p>
     <p>체크한 내용은 오늘 하루 동안 이 기기에 자동 저장돼요.</p>
   </footer>
 </div>
@@ -846,11 +851,9 @@
       <button type="button" class="close-btn" id="sheetClose" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg></button>
     </div>
     <div class="share-text" id="shareText" tabindex="0"></div>
-    <p class="share-hint">휴대폰에서는 위 글을 길게 눌러 복사하거나 아래 '복사하기'를 눌러 주세요.</p>
-    <button type="button" class="btn sheet-kakao" id="sheetKakao" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chat"></use></svg>카카오톡으로 공유</button>
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" id="sheetCopy">복사하기</button>
-      <a class="btn btn-main" id="sheetFile" download="아기외출-짐-요약.txt">공유 시트로 보내기</a>
+    <div class="sheet-actions single" id="sheetActions">
+      <button type="button" class="btn sheet-copy" id="sheetCopy">복사하기</button>
+      <button type="button" class="btn sheet-kakao" id="sheetKakao" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chat"></use></svg>카카오톡</button>
     </div>
     <p class="sheet-ok" id="sheetOk" aria-live="polite"></p>
   </div>
@@ -859,7 +862,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 카카오톡 바로 공유 SDK (카카오 디벨로퍼스 앱 '아기 외출 짐 1초 처방전' · JS SDK 도메인 https://babybaglist.github.io 등록)
-     미니앱처럼 외부 스크립트가 막힌 환경이나 로드 실패 시에는 버튼을 숨기고 기존 복사/공유 시트로 자동 폴백해요. -->
+     미니앱처럼 외부 스크립트가 막힌 환경이나 로드 실패 시에는 '카카오톡' 버튼만 숨기고 '복사하기' 1개가 전체 폭으로 동작해요. -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
 <script>
 (function () {
@@ -1673,7 +1676,7 @@
 
   /* ── 카카오톡 바로 공유 (Kakao.Share.sendDefault) ──
      - https://babybaglist.github.io 에서만 동작 (카카오 디벨로퍼스 JS SDK 도메인 등록)
-     - 미니앱(외부 스크립트 차단)·SDK 로드 실패·오류 시에는 버튼을 숨기고 기존 복사/공유 시트로 폴백 */
+     - 미니앱(외부 스크립트 차단)·SDK 로드 실패·오류 시에는 '카카오톡' 버튼만 숨기고 '복사하기'가 전체 폭으로 폴백 */
   let kakaoInited = false;
   function kakaoShareReady() {
     try {
@@ -1703,11 +1706,8 @@
     const ok = kakaoShareReady();
     const btn = $('sheetKakao');
     if (btn) btn.hidden = !ok;
-    const file = $('sheetFile');
-    if (file) {
-      file.classList.toggle('btn-ghost', ok);
-      file.classList.toggle('btn-main', !ok);
-    }
+    const actions = $('sheetActions');
+    if (actions) actions.classList.toggle('single', !ok);
     return ok;
   }
 
@@ -1719,9 +1719,6 @@
     $('sheetSub').textContent = isRemain ? '배우자·할머니한테 "이것만 챙겨줘" 보내기' : '총 개수 + 낭패 경고 한 줄 + 링크';
     $('shareText').textContent = text;
     $('sheetOk').textContent = '';
-    const file = $('sheetFile');
-    file.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
-    file.download = isRemain ? '남은-짐-목록.txt' : '아기외출-짐-요약.txt';
     updateKakaoButton();
     $('sheetBackdrop').classList.add('open');
   }
@@ -1735,7 +1732,7 @@
       if (!text) { showToast('남은 짐이 없어요. 전부 챙겼어요!'); return; }
     }
     // 앱 화면(WebView)에서는 클립보드 API가 막혀 있어요 → 선택 가능한 글이 담긴 시트를 열어
-    // ① 길게 눌러 복사 ② '복사하기' ③ '공유 시트로 보내기' 중 편한 방법으로 보내게 해요.
+    // ① 길게 눌러 복사 ② '복사하기' (공개 웹에서는 '카카오톡'도 함께) 로 보내게 해요.
     openShareModal(kind, text);
   }
 
